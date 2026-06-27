@@ -1,0 +1,584 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Care & Support - Mobile Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <style>
+
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+        }
+
+      
+
+        /* Header Section */
+        .header-section {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            padding: 100px 20px 120px;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Decorative Background Circles */
+            .header-section::before {
+                content: '';
+                position: absolute;
+                width: 400px;
+                height: 400px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 50%;
+                bottom: -150px;
+                left: -100px;
+            }
+
+            .header-section::after {
+                content: '';
+                position: absolute;
+                width: 600px;
+                height: 600px;
+                background: rgba(255, 255, 255, 0.03);
+                border-radius: 50%;
+                top: -200px;
+                right: -150px;
+            }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .header-section p {
+            font-size: 1.25em;
+            margin-bottom: 0;
+            opacity: 0.95;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Curved White Section */
+        .content-wrapper {
+            background: var(--white);
+            border-radius: 30px 30px 0 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 3;
+            padding: 60px 40px 40px;
+        }
+
+        /* Contact Cards Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+            margin-top: -100px;
+            position: relative;
+            z-index: 4;
+        }
+
+        .contact-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px 35px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+            .contact-card:hover {
+                transform: translateY(-10px);
+                box-shadow: 0 15px 50px rgba(6, 116, 124, 0.15);
+            }
+
+        .icon-circle {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #06747C, #60B383);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            font-size: 40px;
+            position: relative;
+        }
+
+            .icon-circle::after {
+                content: '';
+                position: absolute;
+                width: 110px;
+                height: 110px;
+                border: 2px solid var(--light-accent);
+                border-radius: 50%;
+                opacity: 0.3;
+            }
+
+        .contact-card h3 {
+            color: var(--primary);
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            color: var(--text-light);
+            margin-bottom: 25px;
+            font-size: 1.05em;
+            line-height: 1.6;
+        }
+
+        .contact-info-box {
+            background: var(--background);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 1.05em;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, var(--secondary), #06747C);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1em;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 10px;
+        }
+
+            .btn-primary:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 20px rgba(6, 116, 124, 0.3);
+            }
+
+        /* Additional Info Section */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+        }
+
+            .info-card h3 {
+                color: var(--primary);
+                margin-bottom: 20px;
+                font-size: 1.5em;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .info-card ul {
+                list-style: none;
+            }
+
+            .info-card li {
+                padding: 12px 0;
+                color: var(--text-light);
+                border-bottom: 1px solid var(--background);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+                .info-card li:last-child {
+                    border-bottom: none;
+                }
+
+                .info-card li::before {
+                    content: "✓";
+                    color: var(--secondary);
+                    font-weight: bold;
+                    font-size: 1.2em;
+                }
+
+        /* FAQ Section */
+        .faq-section {
+            background: var(--white);
+            padding: 50px 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+            margin-bottom: 50px;
+        }
+
+            .faq-section h2 {
+                color: var(--primary);
+                font-size: 2.2em;
+                margin-bottom: 35px;
+                text-align: center;
+            }
+
+        .faq-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid var(--background);
+        }
+
+            .faq-item:last-child {
+                border-bottom: none;
+            }
+
+        .faq-question {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.15em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+            .faq-question::before {
+                content: "Q";
+                background: linear-gradient(135deg, var(--secondary), var(--primary));
+                color: var(--white);
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                font-size: 0.9em;
+                font-weight: bold;
+            }
+
+        .faq-answer {
+            color: var(--text-light);
+            padding-left: 38px;
+            line-height: 1.7;
+        }
+
+        /* Emergency Banner */
+        .emergency-banner {
+            background: linear-gradient(135deg, #06747C, #60B383);
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            color: var(--white);
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(6, 116, 124, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+            /* Decorative circle for emergency banner */
+            .emergency-banner::before {
+                content: '';
+                position: absolute;
+                width: 300px;
+                height: 300px;
+                background: rgba(255, 255, 255, 0.08);
+                border-radius: 50%;
+                bottom: -100px;
+                right: -50px;
+            }
+
+            .emergency-banner h3 {
+                font-size: 1.8em;
+                margin-bottom: 10px;
+                position: relative;
+                z-index: 1;
+            }
+
+            .emergency-banner p {
+                position: relative;
+                z-index: 1;
+                opacity: 0.95;
+            }
+
+        .emergency-number {
+            font-size: 2.5em;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Floating Chat Button */
+        .floating-chat {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 25px rgba(6, 116, 124, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+
+            .floating-chat:hover {
+                transform: scale(1.1);
+                box-shadow: 0 8px 35px rgba(6, 116, 124, 0.5);
+            }
+
+        /* Responsive Design */
+        media (max-width: 768px) {
+            .header-section
+
+        {
+            padding: 80px 20px 100px;
+        }
+
+        .header-section h1 {
+            font-size: 2.2em;
+        }
+
+        .header-section p {
+            font-size: 1.05em;
+        }
+
+        .header-section::before {
+            width: 300px;
+            height: 300px;
+            bottom: -100px;
+            left: -80px;
+        }
+
+        .header-section::after {
+            width: 400px;
+            height: 400px;
+            top: -150px;
+            right: -100px;
+        }
+
+        .contact-grid {
+            grid-template-columns: 1fr;
+            margin-top: -80px;
+        }
+
+        .content-wrapper {
+            padding: 40px 20px 20px;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .info-section {
+            grid-template-columns: 1fr;
+        }
+
+        .faq-section {
+            padding: 30px 20px;
+        }
+
+        .floating-chat {
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            font-size: 24px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header-section">
+        <div class="header-content">
+            <h1>Customer Care & Support</h1>
+            <p>We're here to help you 24/7. Get instant support through multiple channels</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Contact Cards -->
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon-circle">📞</div>
+                <h3>Call Us</h3>
+                <p>Speak directly with our support team. Available 24/7 for your assistance.</p>
+                <div class="contact-info-box">1800-XXX-XXXX</div>
+                <div class="contact-info-box">+92-21-3456-7890</div>
+                <button class="btn-primary" onclick="window.location.href='tel:1800000000'">
+                    Call Now →
+                </button>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon-circle">✉️</div>
+                <h3>Email Support</h3>
+                <p>Send us your queries and we'll respond within 24 hours.</p>
+                <div class="contact-info-box"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="42313732322d3036023027212a233025272a37206c212d2f">[email&#160;protected]</a></div>
+                <div class="contact-info-box"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="85ede0e9f5c5f7e0e6ede4f7e2e0edf0e7abe6eae8">[email&#160;protected]</a></div>
+                <button class="btn-primary" onclick="window.location.href='mailto:support@rechargehub.com'">
+                    Send Email →
+                </button>
+            </div>
+
+            <div class="contact-card">
+                <div class="icon-circle">💬</div>
+                <h3>Live Chat</h3>
+                <p>Get instant answers to your questions through our live chat.</p>
+                <div class="contact-info-box">Average Response: 2 mins</div>
+                <div class="contact-info-box">Available 24/7</div>
+                <button class="btn-primary" onclick="alert('Starting live chat...')">
+                    Start Chat →
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Wrapper with Curved Top -->
+        <div class="content-wrapper">
+            <!-- Emergency Banner -->
+            <div class="emergency-banner">
+                <h3>🚨 24/7 Emergency Helpline</h3>
+                <p>For urgent assistance, call us immediately</p>
+                <div class="emergency-number">1800-123-4567</div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>📍 Visit Our Centers</h3>
+                    <ul>
+                        <li>123 Main Street, Karachi</li>
+                        <li>456 Tech Plaza, Lahore</li>
+                        <li>789 Business Hub, Islamabad</li>
+                        <li>50+ Locations Nationwide</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>⏰ Service Hours</h3>
+                    <ul>
+                        <li>Phone Support: 24/7 Every Day</li>
+                        <li>Email Support: 24/7 Service</li>
+                        <li>Live Chat: Always Available</li>
+                        <li>Centers: 9 AM - 9 PM (Mon-Sat)</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>🌐 Connect With Us</h3>
+                    <ul>
+                        <li>WhatsApp: +92-300-1234567</li>
+                        <li>Facebook: MobileServices</li>
+                        <li>Twitter: MobileSupport</li>
+                        <li>Instagram: mobile_services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <h2>Frequently Asked Questions</h2>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I recharge my mobile number?</div>
+                    <div class="faq-answer">Click on "Online Recharge" from the homepage, enter your 10-digit mobile number, select your preferred recharge plan, and complete the secure payment process. Your recharge will be processed instantly.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">What payment methods are accepted?</div>
+                    <div class="faq-answer">We accept all major credit/debit cards, net banking, UPI, mobile wallets (JazzCash, Easypaisa), and all popular digital payment platforms for your convenience.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How long does recharge processing take?</div>
+                    <div class="faq-answer">Most recharges are processed instantly. In rare cases, it may take 5-10 minutes. If your recharge isn't reflected within 30 minutes, please contact our customer care team immediately.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Can I get a refund for failed transactions?</div>
+                    <div class="faq-answer">Yes, if the payment is debited but the recharge fails, the amount will be automatically refunded to your account within 5-7 business days. You can also reach out to our support team for faster resolution.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How do I activate value-added services?</div>
+                    <div class="faq-answer">After registering and logging into "My Account", you can easily activate services like Caller Tunes, Do Not Disturb, and other value-added services from your account dashboard.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is my payment information secure?</div>
+                    <div class="faq-answer">Absolutely! We use industry-standard 256-bit SSL encryption and secure payment gateways to ensure all your financial information is completely safe and protected at all times.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to register to use services?</div>
+                    <div class="faq-answer">Guest users can perform online recharge (Top Up) without registration. However, to access additional features like bill payment, service activation, and transaction history, you'll need to create an account.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How can I track my transaction history?</div>
+                    <div class="faq-answer">Once logged into your account, navigate to the "My Account" section where you can view all your past transactions, recharge history, bill payments, and download transaction receipts.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <div class="floating-chat" onclick="alert('Opening live chat...')" title="Chat with us">
+        💬
+    </div>
+</body>
+</html>

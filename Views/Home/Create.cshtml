@@ -1,0 +1,722 @@
+﻿@model Feedback
+@{
+    ViewData["Title"] = "Feedback Form";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Recharge Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --error: #FF4757;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+            /* Animated Background */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: radial-gradient(circle at 20% 30%, rgba(96, 179, 131, 0.04) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(152, 182, 207, 0.04) 0%, transparent 50%);
+                animation: backgroundFloat 20s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+        keyframes backgroundFloat {
+            0%, 100%
+
+        {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(20px, 20px);
+        }
+
+        }
+
+        /* Main Wrapper */
+        .feedback-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Main Container */
+        .feedback-main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* Left Section - Form */
+        .feedback-form-section {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            animation: slideInLeft 0.6s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .feedback-form-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            }
+
+        keyframes slideInLeft {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .form-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -1.5px;
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        keyframes fadeInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .form-subtitle {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            line-height: 1.6;
+            animation: fadeInDown 0.6s ease-out 0.1s both;
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+            .form-group:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .form-group:nth-child(2) {
+                animation-delay: 0.3s;
+            }
+
+            .form-group:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .form-group label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            display: block;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        .required-star {
+            color: var(--error);
+            margin-left: 3px;
+        }
+
+        .form-control {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid var(--light-accent);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            outline: none;
+            background: var(--bg);
+        }
+
+            .form-control:hover {
+                border-color: var(--accent);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(6, 116, 124, 0.08);
+            }
+
+            .form-control:focus {
+                border-color: var(--secondary);
+                background: var(--white);
+                box-shadow: 0 0 0 4px rgba(96, 179, 131, 0.15), 0 8px 20px rgba(6, 116, 124, 0.12);
+                transform: translateY(-2px);
+            }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+
+        /* Validation */
+        .text-danger {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--error);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .input-validation-error {
+            border-color: var(--error) !important;
+        }
+
+        /* Submit Button */
+        .btn-submit {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(6, 116, 124, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out 0.5s both;
+        }
+
+            .btn-submit::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s ease, height 0.6s ease;
+            }
+
+            .btn-submit:active::before {
+                width: 300px;
+                height: 300px;
+            }
+
+            .btn-submit:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(6, 116, 124, 0.4);
+                background: linear-gradient(135deg, #05666F 0%, #52A474 100%);
+            }
+
+            .btn-submit:active {
+                transform: translateY(-1px);
+            }
+
+            .btn-submit:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none;
+            }
+
+        /* Right Section - Info */
+        .feedback-info-section {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            animation: slideInRight 0.6s ease-out;
+            position: sticky;
+            top: 80px;
+        }
+
+        keyframes slideInRight {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .info-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 35px;
+            letter-spacing: -1px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--bg);
+            position: relative;
+        }
+
+            .info-title::after {
+                content: '';
+                position: absolute;
+                bottom: -3px;
+                left: 0;
+                width: 80px;
+                height: 3px;
+                background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            }
+
+        /* Info Items */
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: var(--bg);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+            border: 2px solid transparent;
+        }
+
+            .info-item:nth-child(2) {
+                animation-delay: 0.1s;
+            }
+
+            .info-item:nth-child(3) {
+                animation-delay: 0.2s;
+            }
+
+            .info-item:nth-child(4) {
+                animation-delay: 0.3s;
+            }
+
+            .info-item:hover {
+                background: var(--white);
+                border-color: var(--light-accent);
+                transform: translateX(8px);
+                box-shadow: 0 4px 15px rgba(6, 116, 124, 0.1);
+            }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(6, 116, 124, 0.2);
+        }
+
+        .info-item:hover .info-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 8px 25px rgba(6, 116, 124, 0.3);
+        }
+
+        .info-heading {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .info-description {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: rgba(96, 179, 131, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        keyframes slideInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .success-message p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--secondary);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Validation Summary */
+        .validation-summary-errors {
+            background: rgba(255, 71, 87, 0.1);
+            border-left: 4px solid var(--error);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            animation: shake 0.5s ease-out;
+        }
+
+        keyframes shake {
+            0%, 100%
+
+        {
+            transform: translateX(0);
+        }
+
+        10%, 30%, 50%, 70%, 90% {
+            transform: translateX(-5px);
+        }
+
+        20%, 40%, 60%, 80% {
+            transform: translateX(5px);
+        }
+
+        }
+
+        .validation-summary-errors ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .validation-summary-errors li {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--error);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* Responsive Design */
+        media (max-width: 1024px) {
+            .feedback-main-container
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        .feedback-info-section {
+            position: static;
+        }
+
+        }
+
+        media (max-width: 768px) {
+            .feedback-wrapper
+
+        {
+            padding: 40px 15px;
+        }
+
+        .feedback-form-section,
+        .feedback-info-section {
+            padding: 35px 25px;
+        }
+
+        .form-title {
+            font-size: 2rem;
+        }
+
+        .info-title {
+            font-size: 1.75rem;
+        }
+
+        .form-subtitle {
+            font-size: 1rem;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .feedback-form-section, .feedback-info-section
+
+        {
+            padding: 30px 20px;
+        }
+
+        .form-title {
+            font-size: 1.75rem;
+        }
+
+        .info-title {
+            font-size: 1.5rem;
+        }
+
+        .info-item {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+
+        }
+
+        /* Loading State */
+        .btn-submit.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+            .btn-submit.loading::after {
+                content: '';
+                position: absolute;
+                width: 20px;
+                height: 20px;
+                top: 50%;
+                left: 50%;
+                margin-left: -10px;
+                margin-top: -10px;
+                border: 3px solid rgba(255, 255, 255, 0.3);
+                border-top-color: white;
+                border-radius: 50%;
+                animation: spin 0.8s linear infinite;
+            }
+
+        keyframes spin {
+            to
+
+        {
+            transform: rotate(360deg);
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="feedback-wrapper">
+        <div class="feedback-main-container">
+
+            <!-- Left Section -->
+            <div class="feedback-form-section">
+                <h1 class="form-title">Share Your Experience</h1>
+                <p class="form-subtitle">
+                    Your feedback helps us serve you better. We value every comment and suggestion you share with us.
+                </p>
+
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="success-message">
+                        <p><i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]</p>
+                    </div>
+                }
+
+                <form asp-action="Create" method="post" id="feedbackForm">
+                    @Html.AntiForgeryToken()
+
+                    <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+                    <div class="form-group">
+                        <label asp-for="Name">
+                            Full Name <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Name" class="form-control" placeholder="Enter your full name" autocomplete="name" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email">
+                            Email Address <span class="required-star">*</span>
+                        </label>
+                        <input asp-for="Email" type="email" class="form-control" placeholder="your.email@example.com" autocomplete="email" />
+                        <span asp-validation-for="Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Message">
+                            Your Feedback <span class="required-star">*</span>
+                        </label>
+                        <textarea asp-for="Message" class="form-control" rows="6" placeholder="Share your thoughts, suggestions, or concerns..."></textarea>
+                        <span asp-validation-for="Message" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn-submit" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i> Submit Feedback
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right Section -->
+            <div class="feedback-info-section">
+                <h2 class="info-title">Why Your Feedback Matters</h2>
+
+                <div class="info-item">
+                    <div class="info-icon">💬</div>
+                    <div>
+                        <div class="info-heading">We Listen</div>
+                        <div class="info-description">
+                            Every feedback is reviewed carefully by our dedicated team to understand your experience.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✏️</div>
+                    <div>
+                        <div class="info-heading">We Improve</div>
+                        <div class="info-description">
+                            Your suggestions directly influence our service improvements and feature development.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">🎯</div>
+                    <div>
+                        <div class="info-heading">We Respond</div>
+                        <div class="info-description">
+                            We respond to important feedback quickly and keep you updated on changes we make.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    @section Scripts {
+        @{
+            await Html.RenderPartialAsync("_ValidationScriptsPartial");
+        }
+
+        <script>
+            // Form submission handling
+            document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.classList.add('loading');
+                submitBtn.disabled = true;
+            });
+
+            // Auto-resize textarea
+            const textarea = document.querySelector('textarea');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = (this.scrollHeight) + 'px';
+                });
+            }
+
+            // Character counter (optional)
+            const messageField = document.querySelector('textarea[name="Message"]');
+            if (messageField) {
+                const maxLength = 1000;
+                messageField.setAttribute('maxlength', maxLength);
+            }
+        </script>
+    }
+</body>
+</html>

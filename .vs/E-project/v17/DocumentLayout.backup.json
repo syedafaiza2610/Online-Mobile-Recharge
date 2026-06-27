@@ -1,0 +1,551 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\changepassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\controllers\\feedbackcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:controllers\\feedbackcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\models\\mydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:models\\mydbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\models\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:models\\database.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\success.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\success.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\successpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\successpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\successcontact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\successcontact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\contactus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\contactus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\signup.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\sitemap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\sitemap.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\updateaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\updateaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\migrations\\20260217114047_databasetable4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:migrations\\20260217114047_databasetable4.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\aboutus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\aboutus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\customercare.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\customercare.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\onlinerecharge.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\onlinerecharge.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\postbillpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\postbillpayment.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\privacy.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\migrations\\20260215114141_admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:migrations\\20260215114141_admin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\views\\home\\thankyou.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:views\\home\\thankyou.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\migrations\\20260217123403_databasetable2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:migrations\\20260217123403_databasetable2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\migrations\\20260218072745_table5.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:migrations\\20260218072745_table5.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|c:\\users\\faiza parveen\\desktop\\e-project\\migrations\\20260223051343_finaltable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{D2516788-5E9C-4800-8E57-106E32322056}|E-project.csproj|solutionrelative:migrations\\20260223051343_finaltable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Database.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Models\\Database.cs",
+              "RelativeDocumentMoniker": "Models\\Database.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Models\\Database.cs",
+              "RelativeToolTip": "Models\\Database.cs",
+              "ViewState": "AgIAAJQAAAAAAAAAAAAAAHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-07T07:59:06.287Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Controllers\\HomeController.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAIwDYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-10T17:04:42.318Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Success.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Success.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Success.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Success.cshtml",
+              "RelativeToolTip": "Views\\Home\\Success.cshtml",
+              "ViewState": "AgIAAAYCAAAAAAAAAAAAwBgCAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T08:59:09.196Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAABEAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-23T05:12:19.05Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "MyDbContext.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Models\\MyDbContext.cs",
+              "RelativeDocumentMoniker": "Models\\MyDbContext.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Models\\MyDbContext.cs",
+              "RelativeToolTip": "Models\\MyDbContext.cs",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-11T13:56:11.118Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Dashboard.cshtml",
+              "RelativeToolTip": "Views\\Home\\Dashboard.cshtml",
+              "ViewState": "AgIAALYCAAAAAAAAAADwv8gDAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-15T11:37:09.978Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "FeedbackController.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Controllers\\FeedbackController.cs",
+              "RelativeDocumentMoniker": "Controllers\\FeedbackController.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Controllers\\FeedbackController.cs",
+              "RelativeToolTip": "Controllers\\FeedbackController.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAIwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-25T14:17:01.547Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAcwCsAAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-25T13:41:30.772Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ChangePassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ChangePassword.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\ChangePassword.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ChangePassword.cshtml",
+              "RelativeToolTip": "Views\\Home\\ChangePassword.cshtml",
+              "ViewState": "AgIAAI4AAAAAAAAAAADwv+sAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-19T15:44:03.515Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "MyAccount.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\MyAccount.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\MyAccount.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\MyAccount.cshtml",
+              "RelativeToolTip": "Views\\Home\\MyAccount.cshtml",
+              "ViewState": "AgIAAFICAAAAAAAAAAAAAO8CAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-16T07:01:53.045Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "20260223051343_finaltable.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260223051343_finaltable.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260223051343_finaltable.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260223051343_finaltable.cs",
+              "RelativeToolTip": "Migrations\\20260223051343_finaltable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-23T05:13:43.661Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Signup.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Signup.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Signup.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Signup.cshtml",
+              "RelativeToolTip": "Views\\Home\\Signup.cshtml",
+              "ViewState": "AgIAAIICAAAAAAAAAAAiwI0CAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-16T07:00:47.85Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "ContactUs.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ContactUs.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\ContactUs.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ContactUs.cshtml",
+              "RelativeToolTip": "Views\\Home\\ContactUs.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-12T11:23:32.625Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "SuccessContact.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SuccessContact.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\SuccessContact.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SuccessContact.cshtml",
+              "RelativeToolTip": "Views\\Home\\SuccessContact.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-12T11:29:05.376Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SuccessPayment.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SuccessPayment.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\SuccessPayment.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SuccessPayment.cshtml",
+              "RelativeToolTip": "Views\\Home\\SuccessPayment.cshtml",
+              "ViewState": "AgIAAJQBAAAAAAAAAAAAACcAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-11T05:08:57.238Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Create.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Create.cshtml",
+              "RelativeToolTip": "Views\\Home\\Create.cshtml",
+              "ViewState": "AgIAABoCAAAAAAAAAAAowMcCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T13:32:04.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Login.cshtml",
+              "RelativeToolTip": "Views\\Home\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-16T07:01:22.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Privacy.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Privacy.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Privacy.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Privacy.cshtml",
+              "RelativeToolTip": "Views\\Home\\Privacy.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T11:34:58.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "20260217114047_Databasetable4.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260217114047_Databasetable4.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260217114047_Databasetable4.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260217114047_Databasetable4.cs",
+              "RelativeToolTip": "Migrations\\20260217114047_Databasetable4.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAAwA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T11:40:48.4Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "20260217123403_Databasetable2.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260217123403_Databasetable2.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260217123403_Databasetable2.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260217123403_Databasetable2.cs",
+              "RelativeToolTip": "Migrations\\20260217123403_Databasetable2.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-17T12:34:04.203Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "UpdateAccount.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\UpdateAccount.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\UpdateAccount.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\UpdateAccount.cshtml",
+              "RelativeToolTip": "Views\\Home\\UpdateAccount.cshtml",
+              "ViewState": "AgIAAF0AAAAAAAAAAAAAAGQAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-17T15:34:55.299Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "20260218072745_Table5.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260218072745_Table5.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260218072745_Table5.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260218072745_Table5.cs",
+              "RelativeToolTip": "Migrations\\20260218072745_Table5.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-18T07:27:46.194Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "20260215114141_Admin.cs",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260215114141_Admin.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260215114141_Admin.cs",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Migrations\\20260215114141_Admin.cs",
+              "RelativeToolTip": "Migrations\\20260215114141_Admin.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-15T11:41:42.555Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "SiteMap.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SiteMap.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\SiteMap.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\SiteMap.cshtml",
+              "RelativeToolTip": "Views\\Home\\SiteMap.cshtml",
+              "ViewState": "AgIAAFoCAAAAAAAAAAAowGQCAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-14T11:38:34.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "CustomerCare.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\CustomerCare.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\CustomerCare.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\CustomerCare.cshtml",
+              "RelativeToolTip": "Views\\Home\\CustomerCare.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAowBUAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-13T14:19:39.466Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "site.js",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "wwwroot\\js\\site.js",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-13T13:53:55.868Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAOoDAAAAAAAAAAAAAPUDAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-13T07:41:05.107Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "PostBillPayment.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\PostBillPayment.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\PostBillPayment.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\PostBillPayment.cshtml",
+              "RelativeToolTip": "Views\\Home\\PostBillPayment.cshtml",
+              "ViewState": "AgIAACMAAAAAAAAAAAAAACsAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-11T05:04:48.439Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "AboutUs.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\AboutUs.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\AboutUs.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\AboutUs.cshtml",
+              "RelativeToolTip": "Views\\Home\\AboutUs.cshtml",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABIAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T14:40:38.932Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "OnlineRecharge.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\OnlineRecharge.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\OnlineRecharge.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\OnlineRecharge.cshtml",
+              "RelativeToolTip": "Views\\Home\\OnlineRecharge.cshtml",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAowEcAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-10T08:55:27.83Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAiwG4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T08:53:36.112Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "site.css",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\wwwroot\\css\\site.css",
+              "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\wwwroot\\css\\site.css",
+              "RelativeToolTip": "wwwroot\\css\\site.css",
+              "ViewState": "AgIAACoAAAAAAAAAAAAAADIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-02-07T08:42:35.849Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "ThankYou.cshtml",
+              "DocumentMoniker": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ThankYou.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\ThankYou.cshtml",
+              "ToolTip": "C:\\Users\\Faiza Parveen\\Desktop\\E-project\\Views\\Home\\ThankYou.cshtml",
+              "RelativeToolTip": "Views\\Home\\ThankYou.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-07T13:33:38.266Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1160 @@
+﻿@model Index
+
+@{
+    ViewData["Title"] = "Home - MobileQuick";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MobileQuick - Mobile Recharge & Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 4rem;
+            padding: 4rem 5%;
+            position: relative;
+            overflow: hidden;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .shape1 {
+            width: 300px;
+            height: 300px;
+            background: var(--secondary);
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .shape2 {
+            width: 200px;
+            height: 200px;
+            background: var(--accent);
+            bottom: 20%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape3 {
+            width: 150px;
+            height: 150px;
+            background: var(--light-accent);
+            top: 50%;
+            right: 20%;
+            animation-delay: 4s;
+        }
+
+        keyframes float {
+            0%, 100%
+
+        {
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        33% {
+            transform: translate(30px, -30px) rotate(120deg);
+        }
+
+        66% {
+            transform: translate(-20px, 20px) rotate(240deg);
+        }
+
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        keyframes fadeInLeft {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+            .hero h1 .highlight::after {
+                content: '';
+                position: absolute;
+                bottom: 10px;
+                left: 0;
+                width: 100%;
+                height: 15px;
+                background: rgba(171, 220, 210, 0.3);
+                z-index: -1;
+                border-radius: 5px;
+                animation: expandWidth 0.6s ease-out 0.5s both;
+            }
+
+        keyframes expandWidth {
+            from
+
+        {
+            width: 0;
+        }
+
+        to {
+            width: 100%;
+        }
+
+        }
+
+        .hero p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+            .stat:nth-child(1) {
+                animation-delay: 0.3s;
+            }
+
+            .stat:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .stat:nth-child(3) {
+                animation-delay: 0.5s;
+            }
+
+        .stat-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+        }
+
+        .stat-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+        }
+
+        .btn {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s, height 0.6s;
+            }
+
+            .btn:active::before {
+                width: 300px;
+                height: 300px;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 4px 20px rgba(6, 116, 124, 0.3);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 30px rgba(6, 116, 124, 0.4);
+            }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+            .btn-secondary:hover {
+                background: var(--primary);
+                color: white;
+                transform: translateY(-3px);
+            }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background: white;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .section-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+        }
+
+        .section-subtitle {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: 25px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            animation: fadeInUp 0.8s ease-out both;
+        }
+
+            .service-card:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .service-card:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .service-card:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .service-card:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .service-card:nth-child(5) {
+                animation-delay: 0.5s;
+            }
+
+            .service-card:nth-child(6) {
+                animation-delay: 0.6s;
+            }
+
+            .service-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.5s ease;
+            }
+
+            .service-card:hover::before {
+                transform: scaleX(1);
+            }
+
+            .service-card:hover {
+                transform: translateY(-10px) scale(1.02);
+                background: white;
+                border-color: var(--light-accent);
+                box-shadow: 0 20px 60px rgba(6, 116, 124, 0.15);
+            }
+
+        .service-emoji {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        keyframes bounce {
+            0%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-10px);
+        }
+
+        }
+
+        .service-card:hover .service-emoji {
+            animation: rotate 0.5s ease;
+        }
+
+        keyframes rotate {
+            from
+
+        {
+            transform: rotate(0deg) scale(1);
+        }
+
+        to {
+            transform: rotate(360deg) scale(1.2);
+        }
+
+        }
+
+        .service-card h3 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .service-card p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-link {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--secondary);
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+            .service-link:hover {
+                gap: 1rem;
+            }
+
+            .service-link::after {
+                content: '→';
+                transition: transform 0.3s ease;
+            }
+
+            .service-link:hover::after {
+                transform: translateX(5px);
+            }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--bg) 0%, white 100%);
+            position: relative;
+        }
+
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 2rem;
+            animation: fadeInUp 0.8s ease-out both;
+            transition: transform 0.3s ease;
+        }
+
+            .feature:hover {
+                transform: translateY(-5px);
+            }
+
+            .feature:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .feature:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .feature:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .feature:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+        .feature-icon {
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 2.5rem;
+            box-shadow: 0 10px 30px rgba(6, 116, 124, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+            .feature-icon::before {
+                content: '';
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                border-radius: 50%;
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+        .feature:hover .feature-icon::before {
+            opacity: 1;
+        }
+
+        .feature:hover .feature-icon {
+            transform: scale(1.1) rotate(360deg);
+            color: white;
+        }
+
+        .feature h4 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .feature p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 5%;
+            background: white;
+        }
+
+        .testimonials-slider {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            position: relative;
+        }
+
+        .testimonial-track {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--bg);
+            padding-bottom: 2rem;
+        }
+
+            .testimonial-track::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            .testimonial-track::-webkit-scrollbar-track {
+                background: var(--bg);
+                border-radius: 10px;
+            }
+
+            .testimonial-track::-webkit-scrollbar-thumb {
+                background: var(--primary);
+                border-radius: 10px;
+            }
+
+        .testimonial-card {
+            min-width: 350px;
+            background: var(--bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+            .testimonial-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 30px rgba(6, 116, 124, 0.1);
+                border-color: var(--light-accent);
+            }
+
+        .testimonial-rating {
+            color: #FFB800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-text {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Bricolage Grotesque', sans-serif;
+        }
+
+        .author-info h5 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .cta::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -20%;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+                border-radius: 50%;
+            }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta h2 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+
+        .cta p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+        }
+
+            .btn-white:hover {
+                background: var(--bg);
+                transform: translateY(-3px);
+            }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+            .btn-outline:hover {
+                background: white;
+                color: var(--primary);
+                transform: translateY(-3px);
+            }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(6, 116, 124, 0.3);
+        }
+
+            .scroll-to-top.visible {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .scroll-to-top:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 30px rgba(6, 116, 124, 0.4);
+            }
+
+        /* Responsive Design */
+        media (max-width: 968px) {
+            .hero h1
+
+        {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+        }
+
+        .hero-stats {
+            gap: 2rem;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+        }
+
+        .services-grid,
+        .features-grid {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cta h2 {
+            font-size: 2.5rem;
+        }
+
+        }
+
+        media (max-width: 768px) {
+            .hero
+
+        {
+            padding: 3rem 5%;
+            min-height: 70vh;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+        }
+
+        .hero p {
+            font-size: 1rem;
+        }
+
+        .hero-stats {
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .services,
+        .features,
+        .testimonials,
+        .cta {
+            padding: 3rem 5%;
+        }
+
+        .section-title {
+            font-size: 2rem;
+        }
+
+        .service-card,
+        .feature {
+            padding: 2rem;
+        }
+
+        .testimonial-card {
+            min-width: 300px;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+        }
+
+        .cta p {
+            font-size: 1rem;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .hero h1
+
+        {
+            font-size: 2rem;
+        }
+
+        .stat-number {
+            font-size: 1.75rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+        }
+
+        .service-emoji {
+            font-size: 2.5rem;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-shapes">
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Recharge Made <span class="highlight">Simple</span></h1>
+            <p>Experience lightning-fast mobile recharges, bill payments, and premium services. Join millions who trust MobileQuick for their daily needs.</p>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">2M+</span>
+                    <span class="stat-label">Happy Users</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">50M+</span>
+                    <span class="stat-label">Recharges Done</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="@Url.Action("OnlineRecharge", "Home")" class="btn btn-primary">Get Started</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">Everything you need for your mobile services, all in one place</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-emoji">📱</span>
+                <h3>Top Up Recharge</h3>
+                <p>Instant mobile recharge for all operators. Get talk time credited within seconds with exclusive bonuses.</p>
+                <a href="@Url.Action("OnlineRecharge", "Home")" class="service-link">Recharge Now</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-emoji">⚡</span>
+                <h3>Special Recharge</h3>
+                <p>Combo packs with data, unlimited calls, and SMS. Best value plans tailored to your usage.</p>
+                <a href="@Url.Action("OnlineRecharge", "Home")" class="service-link">View Plans</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-emoji">💳</span>
+                <h3>Bill Payment</h3>
+                <p>Pay your postpaid bills instantly. Support for all major operators with instant confirmation.</p>
+                <a href="@Url.Action("PostpaidBill", "Home")" class="service-link">Pay Bill</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-emoji">🎵</span>
+                <h3>Caller Tunes</h3>
+                <p>Browse thousands of caller tunes from movies, albums, and trending hits. Activate in seconds.</p>
+                <a href="@Url.Action("CallerTunes", "Home")" class="service-link">Browse Tunes</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-emoji">🔕</span>
+                <h3>DND Service</h3>
+                <p>Block unwanted promotional calls and messages. Complete peace of mind with one click.</p>
+                <a href="@Url.Action("DND", "Home")" class="service-link">Activate DND</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-emoji">👤</span>
+                <h3>My Account</h3>
+                <p>Manage services, view history, track expenses, and update your profile settings easily.</p>
+                <a href="@Url.Action("Profile", "Account")" class="service-link">Go to Dashboard</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">We're committed to providing the best mobile service experience</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h4>Lightning Fast</h4>
+                <p>Instant activation within 2 seconds. The fastest recharge platform in the industry.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h4>100% Secure</h4>
+                <p>Bank-level encryption with PCI DSS compliance. Your data is always protected.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💰</div>
+                <h4>Best Offers</h4>
+                <p>Exclusive cashback, discounts, and bonus talk time on every recharge.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🌟</div>
+                <h4>24/7 Support</h4>
+                <p>Dedicated customer support team available round the clock via chat, email, or phone.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header">
+            <h2 class="section-title">What Our Users Say</h2>
+            <p class="section-subtitle">Join millions of satisfied customers</p>
+        </div>
+
+        <div class="testimonials-slider">
+            <div class="testimonial-track">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Fastest recharge service I've ever used! The interface is so smooth and the cashback offers are amazing. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RP</div>
+                        <div class="author-info">
+                          
+                            <p>Karachi, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Love the convenience of paying my postpaid bills here. No more standing in queues. The app is super user-friendly!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">PS</div>
+                        <div class="author-info">
+                         
+                            <p>Lahore, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The special recharge packs save me so much money! Great customer service and instant activation every time."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AK</div>
+                        <div class="author-info">
+                           
+                            <p>Multan, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-rating">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Been using this for 2 years now. Never had a single issue. The bonus talk time on recharges is a great perk!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SK</div>
+                        <div class="author-info">
+                         
+                            <p>Islamabad, Pakistan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="cta">
+        <div class="cta-content">
+            <h2>Ready to Get Started?</h2>
+            <p>Join millions of users who trust MobileQuick for their mobile recharge needs. Fast, secure, and reliable service at your fingertips.</p>
+            <div class="cta-buttons">
+                <a href="@Url.Action("OnlineRecharge", "Home")" class="btn btn-white">Start Recharging</a>
+                <a href="@Url.Action("ContactUs", "Home")" class="btn btn-outline">Contact Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scrollToTop">↑</div>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll to top button
+        const scrollToTop = document.getElementById('scrollToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollToTop.classList.add('visible');
+            } else {
+                scrollToTop.classList.remove('visible');
+            }
+        });
+
+        scrollToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add subtle parallax effect to hero shapes
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const shapes = document.querySelectorAll('.shape');
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>

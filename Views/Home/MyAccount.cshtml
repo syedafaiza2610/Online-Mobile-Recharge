@@ -1,0 +1,797 @@
+﻿@model User
+@{
+    Layout = null; // No layout - standalone page
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Recharge Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --error: #FF4757;
+            --danger: #dc3545;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            position: relative;
+        }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: radial-gradient(circle at 20% 30%, rgba(96, 179, 131, 0.04) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(152, 182, 207, 0.04) 0%, transparent 50%);
+                animation: backgroundFloat 20s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+        keyframes backgroundFloat {
+            0%, 100%
+
+        {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(20px, 20px);
+        }
+
+        }
+
+        .account-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 30px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            background: var(--white);
+            box-shadow: 0 2px 8px rgba(6, 116, 124, 0.1);
+            transition: all 0.3s ease;
+        }
+
+            .back-button:hover {
+                transform: translateX(-5px);
+                box-shadow: 0 4px 15px rgba(6, 116, 124, 0.2);
+            }
+
+        /* Header */
+        .account-header {
+            background: var(--white);
+            border-radius: 24px 24px 0 0;
+            padding: 40px 50px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            animation: slideDown 0.6s ease-out;
+            position: relative;
+        }
+
+        keyframes slideDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .account-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--white);
+            font-weight: 800;
+            box-shadow: 0 8px 25px rgba(6, 116, 124, 0.3);
+            flex-shrink: 0;
+        }
+
+        .header-info h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: -1.5px;
+        }
+
+        .header-info p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .header-info .user-id {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        /* Tabs */
+        .account-tabs {
+            display: flex;
+            gap: 0;
+            background: var(--white);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            border-top: none;
+            animation: fadeIn 0.6s ease-out 0.2s both;
+        }
+
+        keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 18px;
+            background: var(--bg);
+            border: none;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+            .tab-button::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 3px;
+                background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+                transform: scaleX(0);
+                transition: transform 0.3s ease;
+            }
+
+            .tab-button:hover {
+                background: var(--white);
+                color: var(--primary);
+            }
+
+            .tab-button.active {
+                background: var(--white);
+                color: var(--primary);
+            }
+
+                .tab-button.active::after {
+                    transform: scaleX(1);
+                }
+
+        /* Content */
+        .account-content {
+            background: var(--white);
+            border-radius: 0 0 24px 24px;
+            padding: 50px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            border-top: none;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+            .tab-content.active {
+                display: block;
+            }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg);
+            letter-spacing: -0.5px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+            .form-group label {
+                display: block;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 10px;
+                font-size: 0.95rem;
+                letter-spacing: 0.3px;
+            }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid var(--light-accent);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            outline: none;
+            background: var(--bg);
+        }
+
+            .form-control:hover {
+                border-color: var(--accent);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(6, 116, 124, 0.08);
+            }
+
+            .form-control:focus {
+                border-color: var(--secondary);
+                background: var(--white);
+                box-shadow: 0 0 0 4px rgba(96, 179, 131, 0.15);
+                transform: translateY(-2px);
+            }
+
+            .form-control:read-only {
+                background: #f5f5f5;
+                cursor: not-allowed;
+            }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+            .checkbox-group:hover {
+                background: rgba(96, 179, 131, 0.1);
+            }
+
+            .checkbox-group input[type="checkbox"] {
+                width: 22px;
+                height: 22px;
+                cursor: pointer;
+                accent-color: var(--secondary);
+            }
+
+            .checkbox-group label {
+                margin: 0;
+                cursor: pointer;
+                font-weight: 600;
+            }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s ease, height 0.6s ease;
+            }
+
+            .btn:active::before {
+                width: 300px;
+                height: 300px;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(6, 116, 124, 0.2);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(6, 116, 124, 0.4);
+            }
+
+        .btn-danger {
+            background: var(--danger);
+            color: var(--white);
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.2);
+        }
+
+            .btn-danger:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(220, 53, 69, 0.4);
+                background: #c82333;
+            }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--primary);
+            border: 2px solid var(--light-accent);
+        }
+
+            .btn-secondary:hover {
+                border-color: var(--secondary);
+                background: var(--white);
+                transform: translateY(-3px);
+            }
+
+        /* Activity List */
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            padding: 20px;
+            background: var(--bg);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+            .activity-item:hover {
+                background: var(--white);
+                border-color: var(--light-accent);
+                transform: translateX(5px);
+                box-shadow: 0 4px 15px rgba(6, 116, 124, 0.1);
+            }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .activity-details h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .activity-details p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .activity-time {
+            margin-left: auto;
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Security Section */
+        .security-card {
+            background: var(--bg);
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+            .security-card:hover {
+                border-color: var(--light-accent);
+                background: var(--white);
+                box-shadow: 0 4px 15px rgba(6, 116, 124, 0.1);
+            }
+
+            .security-card h4 {
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .security-card p {
+                color: var(--text-light);
+                line-height: 1.6;
+                margin-bottom: 15px;
+            }
+
+        /* Success Message */
+        .success-message {
+            background: rgba(96, 179, 131, 0.1);
+            border-left: 4px solid var(--secondary);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            animation: slideInDown 0.6s ease-out;
+        }
+
+        keyframes slideInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .success-message p {
+            color: var(--secondary);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Responsive */
+        media (max-width: 768px) {
+            .account-header, .account-content
+
+        {
+            padding: 35px 25px;
+        }
+
+        .header-content {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .header-info h1 {
+            font-size: 2rem;
+        }
+
+        .account-tabs {
+            flex-direction: column;
+        }
+
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .btn-group {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            body
+
+        {
+            padding: 40px 15px;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            font-size: 2rem;
+        }
+
+        .header-info h1 {
+            font-size: 1.75rem;
+        }
+
+        .activity-item {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .activity-time {
+            margin-left: 0;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="account-container">
+        <!-- Back Button -->
+        <a href="@Url.Action("Index", "Home")" class="back-button">
+            <i class="fas fa-arrow-left"></i> Back to Home
+        </a>
+
+        <!-- Header -->
+        <div class="account-header">
+            <div class="header-content">
+                <div class="profile-avatar">
+                    @if (!string.IsNullOrEmpty(Model?.FullName))
+                    {
+                        @Model.FullName.Substring(0, 1).ToUpper()
+                    }
+                    else
+                    {
+                        <text>U</text>
+                    }
+                </div>
+                <div class="header-info">
+                    <h1>@(Model?.FullName ?? "My Account")</h1>
+                    <p>@(Model?.Email ?? "user@example.com")</p>
+                    @if (Model?.UserId != null)
+                    {
+                        <p class="user-id">User ID: #@Model.UserId</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="account-tabs">
+            <button class="tab-button active" onclick="switchTab(event, 'profile')">
+                <i class="fas fa-user"></i> Profile Settings
+            </button>
+            <button class="tab-button" onclick="switchTab(event, 'services')">
+                <i class="fas fa-cog"></i> Services
+            </button>
+            <button class="tab-button" onclick="switchTab(event, 'security')">
+                <i class="fas fa-shield-alt"></i> Security
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="account-content">
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="success-message">
+                    <p><i class="fas fa-check-circle"></i> @TempData["SuccessMessage"]</p>
+                </div>
+            }
+
+            <!-- Profile Tab -->
+            <div id="profile" class="tab-content active">
+                <h2 class="section-title">Personal Information</h2>
+                <form asp-action="UpdateAccount" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label asp-for="MobileNumber">Mobile Number</label>
+                            <input asp-for="MobileNumber" class="form-control" readonly />
+                            <small style="color: var(--text-light); margin-top: 8px; display: block;">
+                                <i class="fas fa-lock"></i> Mobile number cannot be changed
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="FullName">Full Name</label>
+                            <input asp-for="FullName" class="form-control" placeholder="Enter your full name" />
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Email">Email Address</label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="your.email@example.com" />
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Changes
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="window.location.reload()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Services Tab -->
+            <div id="services" class="tab-content">
+                <h2 class="section-title">Service Preferences</h2>
+                <form asp-action="UpdateAccount" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="UserId" />
+
+                    <div class="form-group">
+                        <label asp-for="CallerTune">Caller Tune</label>
+                        <input asp-for="CallerTune" class="form-control" placeholder="Enter your preferred caller tune" />
+                        <small style="color: var(--text-light); margin-top: 8px; display: block;">
+                            Enter the caller tune ID or name you'd like to activate
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Do Not Disturb (DND)</label>
+                        <div class="checkbox-group">
+                            <input asp-for="DoNotDisturb" type="checkbox" id="dndCheckbox" />
+                            <label for="dndCheckbox">Block promotional calls and messages</label>
+                        </div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-check"></i> Update Services
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security" class="tab-content">
+                <h2 class="section-title">Security & Privacy</h2>
+
+                <div class="security-card">
+                    <h4><i class="fas fa-key"></i> Change Password</h4>
+                    <p>Keep your account secure by using a strong password and changing it regularly.</p>
+                    <a href="@Url.Action("ChangePassword", "Home")" class="btn btn-secondary">
+                        <i class="fas fa-lock"></i> Change Password
+                    </a>
+                </div>
+
+                <div class="security-card">
+                    <h4><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</h4>
+                    <p>Add an extra layer of security to your account with SMS verification.</p>
+                    <button class="btn btn-secondary" onclick="alert('Coming soon!')">
+                        <i class="fas fa-shield-alt"></i> Enable 2FA
+                    </button>
+                </div>
+
+                <div class="security-card">
+                    <h4><i class="fas fa-sign-out-alt"></i> Sign Out</h4>
+                    <p>Sign out from your account on this device.</p>
+                    <form asp-action="Logout" method="post" style="display: inline;">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-sign-out-alt"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => button.classList.remove('active'));
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

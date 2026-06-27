@@ -1,0 +1,545 @@
+﻿@{
+    ViewData["Title"] = "Payment Success";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+         
+        }
+      
+        .main-container{
+           display: flex;
+           justify-content: center;
+           align-items: center;
+        }
+
+
+        .success-container {
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            animation: fadeInScale 0.6s ease-out;
+          
+        }
+
+        .success-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 3rem 2.5rem;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .success-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 6px;
+                background: linear-gradient(90deg, var(--primary), var(--secondary), var(--light-accent));
+            }
+
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 32px rgba(96, 179, 131, 0.4);
+            animation: successPulse 2s ease-in-out infinite;
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--white);
+            position: relative;
+            animation: checkmarkDraw 0.8s ease-out 0.3s backwards;
+        }
+
+            .checkmark::after {
+                content: '✓';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 2.5rem;
+                color: var(--secondary);
+                font-weight: bold;
+            }
+
+        .success-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.75rem;
+            animation: fadeInUp 0.6s ease-out 0.4s backwards;
+        }
+
+        .success-message {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            animation: fadeInUp 0.6s ease-out 0.5s backwards;
+        }
+
+        .transaction-details {
+            background: linear-gradient(135deg, rgba(171, 220, 210, 0.2) 0%, rgba(236, 242, 241, 0.8) 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.6s ease-out 0.6s backwards;
+            text-align: left;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(6, 116, 124, 0.15);
+        }
+
+            .detail-row:last-child {
+                border-bottom: none;
+            }
+
+        .detail-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 1.05rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .transaction-id {
+            background: var(--white);
+            border: 2px dashed var(--light-accent);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 0.6s ease-out 0.7s backwards;
+        }
+
+        .transaction-id-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .transaction-id-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.8s backwards;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-success {
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 4px 12px rgba(6, 116, 124, 0.3);
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(6, 116, 124, 0.4);
+            }
+
+        .btn-outline {
+            color: var(--primary);
+            background: var(--white);
+            border: 2px solid var(--primary);
+        }
+
+            .btn-outline:hover {
+                background: var(--primary);
+                color: var(--white);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(6, 116, 124, 0.2);
+            }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .confetti-particle {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--secondary);
+            animation: confettiFall 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        keyframes fadeInScale {
+            from
+
+        {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        keyframes successPulse {
+            0%, 100%
+
+        {
+            box-shadow: 0 8px 32px rgba(96, 179, 131, 0.4);
+            transform: scale(1);
+        }
+
+        50% {
+            box-shadow: 0 12px 48px rgba(96, 179, 131, 0.6);
+            transform: scale(1.05);
+        }
+
+        }
+
+        keyframes checkmarkDraw {
+            0%
+
+        {
+            transform: scale(0) rotate(45deg);
+        }
+
+        50% {
+            transform: scale(1.2) rotate(45deg);
+        }
+
+        100% {
+            transform: scale(1) rotate(0deg);
+        }
+
+        }
+
+        keyframes confettiFall {
+            0%
+
+        {
+            transform: translateY(-100vh) rotate(0deg);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(100vh) rotate(720deg);
+            opacity: 0;
+        }
+
+        }
+
+        media (max-width: 640px) {
+            body
+
+        {
+            padding: 1rem;
+        }
+
+        .success-card {
+            padding: 2rem 1.5rem;
+        }
+
+        .success-title {
+            font-size: 1.75rem;
+        }
+
+        .success-icon {
+            width: 100px;
+            height: 100px;
+        }
+
+        .checkmark {
+            width: 50px;
+            height: 50px;
+        }
+
+            .checkmark::after {
+                font-size: 2rem;
+            }
+
+        .action-buttons {
+            flex-direction: column;
+        }
+
+        .btn {
+            width: 100%;
+        }
+
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            animation: fadeInUp 0.6s ease-out 0.9s backwards;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        media (max-width: 640px) {
+            .features
+
+        {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <form class="main-container">
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-icon">
+                <div class="checkmark"></div>
+            </div>
+
+            <h1 class="success-title">Payment Successful! 🎉</h1>
+            <p class="success-message">
+                Your postpaid bill has been paid successfully. A confirmation has been sent to your registered email and mobile number.
+            </p>
+
+            <div class="transaction-id">
+                <div class="transaction-id-label">Transaction ID</div>
+                <div class="transaction-id-value" id="transactionId">TXN-2026-XXXXXX</div>
+            </div>
+
+            <div class="transaction-details">
+                <div class="detail-row">
+                    <span class="detail-label">Payment Date</span>
+                    <span class="detail-value" id="paymentDate">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Mobile Number</span>
+                    <span class="detail-value" id="mobileNumber">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Bill Amount</span>
+                    <span class="detail-value" id="billAmount">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Payment Method</span>
+                    <span class="detail-value" id="paymentMethod">-</span>
+                </div>
+            </div>
+
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon">📧</div>
+                    <div class="feature-text">Email Receipt Sent</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">SMS Confirmation</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-text">Secure Transaction</div>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="#" onclick="window.print(); return false;" class="btn btn-outline">
+                    🖨️ Print Receipt
+                </a>
+                <a asp-action="PostBillPayment" class="btn btn-success">
+                    💳 Pay Another Bill
+                </a>
+            </div>
+        </div>
+    </div>
+    </form>
+    <script>
+        // Generate random transaction ID
+        function generateTransactionId() {
+            const randomNum = Math.floor(100000 + Math.random() * 900000);
+            return `TXN-2026-${randomNum}`;
+        }
+
+        // Set current date
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return now.toLocaleDateString('en-US', options);
+        }
+
+        // Confetti animation
+        function createConfetti() {
+            const colors = ['#06747C', '#60B383', '#98B6CF', '#ABDCD2'];
+            const confettiCount = 50;
+
+            for (let i = 0; i < confettiCount; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-particle';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set transaction ID from ViewBag
+            const transactionId = '@Html.Raw(ViewBag.TransactionId ?? "")';
+            if (transactionId && transactionId.trim() !== '') {
+                document.getElementById('transactionId').textContent = transactionId;
+            } else {
+                document.getElementById('transactionId').textContent = generateTransactionId();
+            }
+
+            // Set payment date from ViewBag
+            const paymentDate = '@Html.Raw(ViewBag.PaymentDateTime ?? "")';
+            if (paymentDate && paymentDate.trim() !== '') {
+                document.getElementById('paymentDate').textContent = paymentDate;
+            } else {
+                document.getElementById('paymentDate').textContent = setCurrentDate();
+            }
+
+            // Set mobile number from ViewBag
+            const mobileNumber = '@Html.Raw(ViewBag.MobileNumber ?? "")';
+            if (mobileNumber && mobileNumber.trim() !== '') {
+                document.getElementById('mobileNumber').textContent = mobileNumber;
+            } else {
+                document.getElementById('mobileNumber').textContent = '03XX-XXXXXXX';
+            }
+
+            // Set bill amount from ViewBag
+            const billAmount = '@Html.Raw(ViewBag.BillAmount ?? "")';
+            if (billAmount && billAmount.trim() !== '') {
+                const amount = parseFloat(billAmount);
+                if (!isNaN(amount)) {
+                    document.getElementById('billAmount').textContent = 'Rs. ' + amount.toLocaleString('en-PK', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                } else {
+                    document.getElementById('billAmount').textContent = 'Rs. 0.00';
+                }
+            } else {
+                document.getElementById('billAmount').textContent = 'Rs. 0.00';
+            }
+
+            // Set payment method from ViewBag
+            const paymentMethod = '@Html.Raw(ViewBag.PaymentMode ?? "")';
+            if (paymentMethod && paymentMethod.trim() !== '') {
+                document.getElementById('paymentMethod').textContent = paymentMethod;
+            } else {
+                document.getElementById('paymentMethod').textContent = '-';
+            }
+
+            // Trigger confetti
+            createConfetti();
+        });
+    </script>
+</body>
+</html>

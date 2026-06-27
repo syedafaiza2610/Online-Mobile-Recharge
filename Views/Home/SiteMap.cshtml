@@ -1,0 +1,734 @@
+﻿@{
+    ViewData["Title"] = "Site Map";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Recharge Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+    }
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+        }
+
+     /*    body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+        } */
+
+            /* Animated Background */
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: radial-gradient(circle at 20% 30%, rgba(96, 179, 131, 0.04) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(152, 182, 207, 0.04) 0%, transparent 50%);
+                animation: backgroundFloat 20s ease-in-out infinite;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+        keyframes backgroundFloat {
+            0%, 100%
+
+        {
+            transform: translate(0, 0);
+        }
+
+        50% {
+            transform: translate(20px, 20px);
+        }
+
+        }
+
+        .sitemap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        .sitemap-header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        keyframes fadeInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .sitemap-header h1 {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: -2px;
+        }
+
+        .sitemap-header p {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--white);
+            padding: 15px 25px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px var(--shadow);
+            animation: fadeInUp 0.6s ease-out;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .breadcrumb a {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .breadcrumb a:hover {
+                color: var(--secondary);
+                transform: translateX(3px);
+            }
+
+        .breadcrumb span {
+            color: var(--text-light);
+        }
+
+        /* Main Sitemap Grid */
+        .sitemap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        /* Sitemap Section Cards */
+        .sitemap-section {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+            .sitemap-section:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .sitemap-section:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .sitemap-section:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .sitemap-section:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .sitemap-section:nth-child(5) {
+                animation-delay: 0.5s;
+            }
+
+            .sitemap-section:nth-child(6) {
+                animation-delay: 0.6s;
+            }
+
+            .sitemap-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 4px;
+                transition: height 0.3s ease;
+            }
+
+            .sitemap-section:nth-child(1)::before {
+                background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            }
+
+            .sitemap-section:nth-child(2)::before {
+                background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            }
+
+            .sitemap-section:nth-child(3)::before {
+                background: linear-gradient(90deg, var(--accent) 0%, var(--light-accent) 100%);
+            }
+
+            .sitemap-section:nth-child(4)::before {
+                background: linear-gradient(90deg, var(--light-accent) 0%, var(--primary) 100%);
+            }
+
+            .sitemap-section:nth-child(5)::before {
+                background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            }
+
+            .sitemap-section:nth-child(6)::before {
+                background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            }
+
+            .sitemap-section:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 60px var(--shadow-lg);
+            }
+
+                .sitemap-section:hover::before {
+                    height: 8px;
+                }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+
+        .sitemap-section:nth-child(1) .section-icon {
+            background: linear-gradient(135deg, rgba(6, 116, 124, 0.1) 0%, rgba(6, 116, 124, 0.05) 100%);
+        }
+
+        .sitemap-section:nth-child(2) .section-icon {
+            background: linear-gradient(135deg, rgba(96, 179, 131, 0.1) 0%, rgba(96, 179, 131, 0.05) 100%);
+        }
+
+        .sitemap-section:nth-child(3) .section-icon {
+            background: linear-gradient(135deg, rgba(152, 182, 207, 0.1) 0%, rgba(152, 182, 207, 0.05) 100%);
+        }
+
+        .sitemap-section:nth-child(4) .section-icon {
+            background: linear-gradient(135deg, rgba(171, 220, 210, 0.1) 0%, rgba(171, 220, 210, 0.05) 100%);
+        }
+
+        .sitemap-section:nth-child(5) .section-icon {
+            background: linear-gradient(135deg, rgba(6, 116, 124, 0.1) 0%, rgba(152, 182, 207, 0.05) 100%);
+        }
+
+        .sitemap-section:nth-child(6) .section-icon {
+            background: linear-gradient(135deg, rgba(96, 179, 131, 0.1) 0%, rgba(6, 116, 124, 0.05) 100%);
+        }
+
+        .sitemap-section:hover .section-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .section-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        /* Links List */
+        .sitemap-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+            .sitemap-links li {
+                margin-bottom: 15px;
+            }
+
+        .sitemap-link {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .sitemap-link::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 4px;
+                height: 100%;
+                background: var(--primary);
+                transform: scaleY(0);
+                transition: transform 0.3s ease;
+            }
+
+            .sitemap-link:hover {
+                background: linear-gradient(90deg, rgba(6, 116, 124, 0.05) 0%, rgba(96, 179, 131, 0.05) 100%);
+                color: var(--primary);
+                transform: translateX(8px);
+                box-shadow: 0 4px 15px rgba(6, 116, 124, 0.1);
+            }
+
+                .sitemap-link:hover::before {
+                    transform: scaleY(1);
+                }
+
+        .link-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--white);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .sitemap-link:hover .link-icon {
+            background: var(--primary);
+            color: var(--white);
+            transform: rotate(360deg);
+        }
+
+        .link-text {
+            flex: 1;
+        }
+
+        .link-arrow {
+            color: var(--text-light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .sitemap-link:hover .link-arrow {
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* Footer Note */
+        .sitemap-footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px var(--shadow);
+            animation: fadeInUp 0.6s ease-out 0.8s backwards;
+        }
+
+            .sitemap-footer p {
+                font-family: 'Bricolage Grotesque', sans-serif;
+                color: var(--text-light);
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .sitemap-footer a {
+                color: var(--primary);
+                font-weight: 600;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+                .sitemap-footer a:hover {
+                    color: var(--secondary);
+                    text-decoration: underline;
+                }
+
+        /* Responsive Design */
+        media (max-width: 768px) {
+            body
+
+        {
+            padding: 20px 15px;
+        }
+
+        .sitemap-header h1 {
+            font-size: 2.5rem;
+        }
+
+        .sitemap-header p {
+            font-size: 1rem;
+        }
+
+        .sitemap-grid {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .sitemap-section {
+            padding: 25px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+        }
+
+        .sitemap-link {
+            font-size: 0.95rem;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .sitemap-header h1
+
+        {
+            font-size: 2rem;
+        }
+
+        .section-icon {
+            width: 50px;
+            height: 50px;
+            font-size: 1.5rem;
+        }
+
+        .link-icon {
+            width: 30px;
+            height: 30px;
+            font-size: 1rem;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="sitemap-container">
+        <!-- Header -->
+        <div class="sitemap-header">
+            <h1>🗺️ Site Map</h1>
+            <p>
+                Navigate through all pages and services available on our mobile recharge portal.
+                Find exactly what you're looking for quickly and easily.
+            </p>
+        </div>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="@Url.Action("Index", "Home")">
+                <i class="fas fa-home"></i> Home
+            </a>
+            <span>/</span>
+            <span>Site Map</span>
+        </div>
+
+        <!-- Sitemap Grid -->
+        <div class="sitemap-grid">
+            <!-- Home Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">🏠</div>
+                    <h2 class="section-title">Home</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("Index", "Home")" class="sitemap-link">
+                            <span class="link-icon">🏡</span>
+                            <span class="link-text">Homepage</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Home")#features" class="sitemap-link">
+                            <span class="link-icon">✨</span>
+                            <span class="link-text">Features & Benefits</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Home")#how-it-works" class="sitemap-link">
+                            <span class="link-icon">⚙️</span>
+                            <span class="link-text">How It Works</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Online Recharge Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">📱</div>
+                    <h2 class="section-title">Online Recharge</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("OnlineRecharge", "Home")" class="sitemap-link">
+                            <span class="link-icon">⚡</span>
+                            <span class="link-text">Mobile Recharge</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("OnlineRecharge", "Home")" class="sitemap-link">
+                            <span class="link-icon">💰</span>
+                            <span class="link-text">Top Up Balance</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("OnlineRecharge", "Home")" class="sitemap-link">
+                            <span class="link-icon">🎁</span>
+                            <span class="link-text">Special Recharge Plans</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("DataPacks", "Home")" class="sitemap-link">
+                            <span class="link-icon">📊</span>
+                            <span class="link-text">Data Packs</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Post Bill Payment Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">💳</div>
+                    <h2 class="section-title">Post Bill Payment</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("PostpaidBill", "Home")" class="sitemap-link">
+                            <span class="link-icon">📄</span>
+                            <span class="link-text">Pay Postpaid Bill</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SuccessPayment", "Home")" class="sitemap-link">
+                            <span class="link-icon">👁️</span>
+                            <span class="link-text">View Bill Details</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SuccessPayment", "Home")" class="sitemap-link">
+                            <span class="link-icon">📜</span>
+                            <span class="link-text">Bill Payment History</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- My Account Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">👤</div>
+                    <h2 class="section-title">My Account</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("Login", "Home")" class="sitemap-link">
+                            <span class="link-icon">🔐</span>
+                            <span class="link-text">Login</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SignUp", "Home")" class="sitemap-link">
+                            <span class="link-icon">📝</span>
+                            <span class="link-text">Create Account</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("MyAccount", "Home")" class="sitemap-link">
+                            <span class="link-icon">⚙️</span>
+                            <span class="link-text">Edit Profile</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("MyAccount", "Home")" class="sitemap-link">
+                            <span class="link-icon">🕒</span>
+                            <span class="link-text">Transaction History</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("MyAccount", "Home")" class="sitemap-link">
+                            <span class="link-icon">🔧</span>
+                            <span class="link-text">Account Settings</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Support & Information Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">💬</div>
+                    <h2 class="section-title">Support</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("ContactUs")" class="sitemap-link">
+                            <span class="link-icon">📧</span>
+                            <span class="link-text">Contact Us</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Create")" class="sitemap-link">
+                            <span class="link-icon">💭</span>
+                            <span class="link-text">Feedback</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerCare", "Home")" class="sitemap-link">
+                            <span class="link-icon">🎧</span>
+                            <span class="link-text">Customer Care</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerCare", "Home")" class="sitemap-link">
+                            <span class="link-icon">❓</span>
+                            <span class="link-text">FAQ</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Company Information Section -->
+            <div class="sitemap-section">
+                <div class="section-header">
+                    <div class="section-icon">ℹ️</div>
+                    <h2 class="section-title">Company</h2>
+                </div>
+                <ul class="sitemap-links">
+                    <li>
+                        <a href="@Url.Action("AboutUs", "Home")" class="sitemap-link">
+                            <span class="link-icon">🏢</span>
+                            <span class="link-text">About Us</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("AboutUs", "Home")" class="sitemap-link">
+                            <span class="link-icon">🔒</span>
+                            <span class="link-text">Privacy Policy</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("AboutUs", "Home")" class="sitemap-link">
+                            <span class="link-icon">📋</span>
+                            <span class="link-text">Terms & Conditions</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SiteMap", "SiteMap")" class="sitemap-link">
+                            <span class="link-icon">🗺️</span>
+                            <span class="link-text">Site Map</span>
+                            <span class="link-arrow">→</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Footer Note -->
+        <div class="sitemap-footer">
+            <p>
+                <strong>Need help navigating our website?</strong><br>
+                If you can't find what you're looking for, please
+                <a href="@Url.Action("ContactUs")">contact our support team</a>
+                and we'll be happy to assist you.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

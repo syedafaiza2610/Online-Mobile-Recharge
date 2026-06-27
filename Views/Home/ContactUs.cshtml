@@ -1,0 +1,43 @@
+﻿@model ContactUs
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="contact-container" style="max-width:600px;margin:50px auto;font-family:Poppins,sans-serif;">
+    <h1 style="text-align:center;color:#06747C;">Contact Us</h1>
+    <p style="text-align:center;color:#5a7275;">Fill out the form below and we'll get back to you soon.</p>
+
+    <form asp-action="ContactUs" method="post" style="background:#fff;padding:30px;border-radius:15px;box-shadow:0 5px 20px rgba(0,0,0,0.1);margin-top:30px;">
+        <div class="form-group" style="margin-bottom:20px;">
+            <label>Address <span style="color:red">*</span></label>
+            <input asp-for="Address" class="form-control" placeholder="Enter your address" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;" />
+            <span asp-validation-for="Address" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+            <label>Phone Number <span style="color:red">*</span></label>
+            <input asp-for="PhoneNumber" class="form-control" placeholder="+92 300 0000000" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;" />
+            <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+            <label>Email <span style="color:red">*</span></label>
+            <input asp-for="Email" class="form-control" placeholder="your.email@example.com" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+            <label>Message <span style="color:red">*</span></label>
+            <textarea asp-for="Message" class="form-control" placeholder="Type your message here..." style="width:100%;padding:12px;border-radius:8px;border:1px solid #ccc;min-height:120px;"></textarea>
+            <span asp-validation-for="Message" class="text-danger"></span>
+        </div>
+
+        <button type="submit" style="width:100%;padding:15px;background:linear-gradient(135deg,#60B383,#06747C);color:#fff;border:none;border-radius:8px;font-weight:600;font-size:16px;cursor:pointer;">
+            Send Message
+        </button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

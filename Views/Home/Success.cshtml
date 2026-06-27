@@ -1,0 +1,553 @@
+﻿@model Transaction
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recharge Successful</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+        }
+        /* Success Header */
+        .success-header {
+            background: linear-gradient(135deg, #60B383 0%, #06747C 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .success-header::before {
+                content: '';
+                position: absolute;
+                width: 200px;
+                height: 200px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                top: -100px;
+                right: -50px;
+            }
+
+            .success-header::after {
+                content: '';
+                position: absolute;
+                width: 150px;
+                height: 150px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+                bottom: -75px;
+                left: -40px;
+            }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: scaleIn 0.6s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        keyframes scaleIn {
+            0%
+
+        {
+            transform: scale(0) rotate(0deg);
+        }
+
+        50% {
+            transform: scale(1.2) rotate(180deg);
+        }
+
+        100% {
+            transform: scale(1) rotate(360deg);
+        }
+
+        }
+
+        .success-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .success-message {
+            font-size: 15px;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Transaction Details */
+        .transaction-details {
+            padding: 40px;
+        }
+
+        .section-title {
+            color: #06747C;
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #ECF2F1;
+        }
+
+        .details-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .detail-card {
+            background: #f8fafb;
+            border: 2px solid #ECF2F1;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+            .detail-card:hover {
+                border-color: #ABDCD2;
+                transform: translateX(5px);
+            }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+            .detail-row:last-child {
+                margin-bottom: 0;
+            }
+
+        .detail-label {
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .detail-value {
+            color: #06747C;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .transaction-id {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 16px;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Amount Highlight */
+        .amount-section {
+            background: linear-gradient(135deg, rgba(6, 116, 124, 0.05) 0%, rgba(96, 179, 131, 0.05) 100%);
+            border: 2px solid #ABDCD2;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .amount-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .amount-value {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #60B383 0%, #06747C 100%);
+            color: white;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-icon {
+            font-size: 16px;
+        }
+
+        /* Plan Details */
+        .plan-details {
+            background: #f8fafb;
+            border-left: 4px solid #60B383;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .plan-info {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .plan-name {
+            color: #06747C;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .plan-validity {
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Divider */
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ABDCD2, transparent);
+            margin: 30px 0;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            padding: 0 40px 40px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #06747C;
+            border: 2px solid #ABDCD2;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #06747C;
+            border: 2px solid #06747C;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(6, 116, 124, 0.2);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 8px 20px rgba(6, 116, 124, 0.4);
+        }
+
+        /* Download Section */
+        .download-section {
+            background: #f8fafb;
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #ECF2F1;
+        }
+
+        .download-text {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            padding: 10px 20px;
+            background: white;
+            color: #06747C;
+            border: 2px solid #ABDCD2;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .download-btn:hover {
+                border-color: #60B383;
+                background: #f8fafb;
+            }
+
+        /* Responsive Design */
+        media (max-width: 768px) {
+            .success-wrapper
+
+        {
+            padding: 20px 15px;
+        }
+
+        .container {
+            border-radius: 15px;
+        }
+
+        .success-header {
+            padding: 40px 25px;
+        }
+
+        .success-icon {
+            font-size: 60px;
+        }
+
+        .success-header h1 {
+            font-size: 26px;
+        }
+
+        .transaction-details {
+            padding: 30px 25px;
+        }
+
+        .action-buttons {
+            padding: 0 25px 30px 25px;
+            grid-template-columns: 1fr;
+        }
+
+        .amount-value {
+            font-size: 38px;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .success-wrapper
+
+        {
+            padding: 15px 10px;
+        }
+
+        .container {
+            border-radius: 10px;
+        }
+
+        .success-header {
+            padding: 30px 20px;
+        }
+
+        .success-icon {
+            font-size: 50px;
+        }
+
+        .success-header h1 {
+            font-size: 22px;
+        }
+
+        .transaction-details {
+            padding: 25px 20px;
+        }
+
+        .action-buttons {
+            padding: 0 20px 25px 20px;
+        }
+
+        .detail-row {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 6px;
+        }
+
+        .detail-value {
+            text-align: left;
+        }
+
+        .amount-value {
+            font-size: 32px;
+        }
+
+        .download-buttons {
+            flex-direction: column;
+        }
+
+        .download-btn {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="success-wrapper">
+        <div class="container">
+            <!-- Success Header -->
+            <div class="success-header">
+                <div class="success-icon">✅</div>
+                <h1>Recharge Successful!</h1>
+                <p class="success-message">Your mobile recharge has been processed successfully</p>
+            </div>
+
+            <!-- Transaction Details -->
+            <div class="transaction-details">
+                <h2 class="section-title">📋 Transaction Details</h2>
+
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <span>🔖</span> Transaction ID
+                        </span>
+                        <span class="detail-value transaction-id">@Model.ReferenceNumber</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <span>📅</span> Date & Time
+                        </span>
+                        <span class="detail-value">@DateTime.Now.ToString("dd MMM yyyy, hh:mm tt")</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <span>✓</span> Status
+                        </span>
+                        <span class="status-badge">
+                            <span class="status-icon">✓</span>
+                            @Model.PaymentStatus
+                        </span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <h2 class="section-title">📱 Recharge Information</h2>
+
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <span>📞</span> Mobile Number
+                        </span>
+                        <span class="detail-value">@Model.MobileNumber</span>
+                    </div>
+                </div>
+
+                <div class="plan-details">
+                    <div class="plan-info">
+                        <div class="plan-name">@Model.RechargePlan.Description</div>
+                        <div class="plan-validity">
+                            <span>⏱️</span> Validity: @Model.RechargePlan.Validity
+                        </div>
+                    </div>
+                </div>
+
+                <div class="amount-section">
+                    <div class="amount-label">Amount Paid</div>
+                    <div class="amount-value">Rs. @Model.Amount</div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-row">
+                        <span class="detail-label">
+                            <span>💳</span> Payment Method
+                        </span>
+                      @*   <span class="detail-value">@Model.PaymentMethod</span> *@
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <a href="/Home/Index" class="btn btn-primary">
+                    <span>🔄</span> Recharge Again
+                </a>
+                <button class="btn btn-secondary" onclick="window.print()">
+                    <span>📥</span> Download Receipt
+                </button>
+            </div>
+
+            <!-- Download Section -->
+            <div class="download-section">
+                <p class="download-text">Save this transaction for your records</p>
+                <div class="download-buttons">
+                    <button class="download-btn" onclick="window.print()">
+                        <span>📄</span> Print Receipt
+                    </button>
+                    <button class="download-btn" onclick="shareReceipt()">
+                        <span>📤</span> Share
+                    </button>
+                    <a href="mailto:?subject=Recharge Receipt&body=Transaction ID: @Model.ReferenceNumber" class="download-btn">
+                        <span>✉️</span> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function shareReceipt() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Mobile Recharge Receipt',
+                    text: 'Transaction ID: @Model.ReferenceNumber\nAmount: ₹@Model.Amount\nMobile: @Model.MobileNumber',
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                alert('Sharing is not supported on this browser');
+            }
+        }
+    </script>
+</body>
+</html>

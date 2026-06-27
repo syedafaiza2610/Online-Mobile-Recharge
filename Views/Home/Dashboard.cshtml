@@ -1,0 +1,1885 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+        }
+
+        /* Animated Background Pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 30%, rgba(96, 179, 131, 0.04) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(152, 182, 207, 0.04) 0%, transparent 50%);
+            animation: backgroundFloat 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @@keyframes backgroundFloat {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(20px, 20px);
+            }
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .page-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+        }
+
+        .page-header .subtitle {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(6, 116, 124, 0.1);
+            border-radius: 20px;
+            padding: 0.5rem;
+            margin-bottom: 2.5rem;
+            gap: 0.5rem;
+            overflow-x: auto;
+            box-shadow: 0 10px 30px var(--shadow);
+            scrollbar-width: none;
+        }
+        .tabs-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            padding: 0.85rem 1.5rem;
+            border-radius: 15px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+        }
+        .tab-btn:hover {
+            color: var(--primary);
+            background: rgba(6, 116, 124, 0.05);
+            transform: translateY(-1px);
+        }
+        .tab-btn.active {
+            color: var(--white);
+            background: var(--gradient-primary);
+            box-shadow: 0 8px 20px rgba(6, 116, 124, 0.2);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeInTab 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @@keyframes fadeInTab {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Summary Cards Grid */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .summary-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            border: 1px solid rgba(6, 116, 124, 0.05);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .summary-card:nth-child(1) { animation-delay: 0.1s; }
+        .summary-card:nth-child(2) { animation-delay: 0.2s; }
+        .summary-card:nth-child(3) { animation-delay: 0.3s; }
+        .summary-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            transition: height 0.3s ease;
+        }
+
+        .summary-card:nth-child(1)::before { background: var(--gradient-primary); }
+        .summary-card:nth-child(2)::before { background: var(--gradient-secondary); }
+        .summary-card:nth-child(3)::before { background: linear-gradient(135deg, var(--accent) 0%, #7a9aba 100%); }
+        .summary-card:nth-child(4)::before { background: linear-gradient(135deg, var(--light-accent) 0%, #8bc7bc 100%); }
+
+        .summary-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 60px var(--shadow-lg);
+        }
+
+        .summary-card:hover::before {
+            height: 8px;
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin-bottom: 1.25rem;
+            transition: all 0.3s ease;
+        }
+
+        .summary-card:nth-child(1) .card-icon { background: rgba(6, 116, 124, 0.1); color: var(--primary); }
+        .summary-card:nth-child(2) .card-icon { background: rgba(96, 179, 131, 0.1); color: var(--secondary); }
+        .summary-card:nth-child(3) .card-icon { background: rgba(152, 182, 207, 0.1); color: var(--accent); }
+        .summary-card:nth-child(4) .card-icon { background: rgba(171, 220, 210, 0.1); color: var(--light-accent); }
+
+        .summary-card:hover .card-icon {
+            transform: rotate(10deg) scale(1.1);
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-value {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -1px;
+        }
+
+        /* Section Styling */
+        .section {
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--bg);
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .section:hover .section-header::after {
+            width: 160px;
+        }
+
+        .section-header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+
+        .section-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 1.25rem;
+        }
+
+        /* Table Styling */
+        .table-container {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px var(--shadow);
+            overflow-x: auto;
+            border: 1px solid rgba(6, 116, 124, 0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--bg) 0%, #d8e9e7 100%);
+        }
+
+        thead th {
+            padding: 1.25rem 1.5rem;
+            text-align: left;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--primary);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        thead th:first-child { border-radius: 12px 0 0 0; }
+        thead th:last-child { border-radius: 0 12px 0 0; }
+
+        tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--bg);
+        }
+
+        tbody tr:hover {
+            background: linear-gradient(90deg, rgba(6, 116, 124, 0.03) 0%, rgba(96, 179, 131, 0.03) 100%);
+            transform: translateX(4px);
+        }
+
+        tbody td {
+            padding: 1.25rem 1.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        tbody tr:last-child td:first-child { border-radius: 0 0 0 12px; }
+        tbody tr:last-child td:last-child { border-radius: 0 0 12px 0; }
+
+        /* Badge Styling */
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-primary { background: rgba(6, 116, 124, 0.1); color: var(--primary); }
+        .badge-secondary { background: rgba(96, 179, 131, 0.1); color: var(--secondary); }
+        .badge-accent { background: rgba(152, 182, 207, 0.1); color: var(--accent); }
+        .badge-danger { background: rgba(219, 68, 85, 0.1); color: #db4455; }
+
+        /* Mobile Number Styling */
+        .mobile-number {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            background: var(--bg);
+            padding: 0.3rem 0.8rem;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        /* Amount Styling */
+        .amount {
+            font-weight: 700;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Transaction ID Styling */
+        .transaction-id {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        /* Date Styling */
+        .date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-light);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+
+        /* Animations */
+        @@keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @@keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 116, 124, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--bg);
+            color: var(--text-dark);
+            border: 2px solid var(--bg);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: var(--white);
+        }
+
+        /* Toast Alerts */
+        .alert-toast {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            z-index: 1100;
+            padding: 1.25rem 1.75rem;
+            border-radius: 16px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            animation: slideInToast 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 350px;
+        }
+        .alert-toast-success {
+            background: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+        .alert-toast-error {
+            background: linear-gradient(135deg, #d9534f 0%, #c9302c 100%);
+        }
+        @@keyframes slideInToast {
+            from { transform: translateX(120%) scale(0.9); opacity: 0; }
+            to { transform: translateX(0) scale(1); opacity: 1; }
+        }
+
+        /* Modals and Forms */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-overlay.active {
+            display: flex;
+        }
+        .modal-container {
+            background: var(--white);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 550px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(6, 116, 124, 0.2);
+            border: 1px solid rgba(6, 116, 124, 0.1);
+            animation: modalPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @@keyframes modalPop {
+            from { opacity: 0; transform: scale(0.9) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-header {
+            padding: 1.75rem 2rem 1.25rem 2rem;
+            border-bottom: 1px solid var(--bg);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .modal-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin: 0;
+        }
+        .modal-close {
+            background: var(--bg);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text-light);
+        }
+        .modal-close:hover {
+            background: rgba(6, 116, 124, 0.1);
+            color: var(--primary);
+        }
+        .modal-body {
+            padding: 1.5rem 2rem;
+        }
+        .modal-footer {
+            padding: 1.25rem 2rem 1.75rem 2rem;
+            border-top: 1px solid var(--bg);
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            border: 1px solid rgba(6, 116, 124, 0.15);
+            background: #fdfdfd;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(6, 116, 124, 0.1);
+            background: var(--white);
+        }
+        .form-check {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+        .form-check input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Action cells */
+        .action-cell {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .btn-icon-edit {
+            background: rgba(6, 116, 124, 0.1);
+            color: var(--primary);
+        }
+        .btn-icon-edit:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        .btn-icon-delete {
+            background: rgba(219, 68, 85, 0.1);
+            color: #db4455;
+        }
+        .btn-icon-delete:hover {
+            background: #db4455;
+            color: var(--white);
+        }
+
+        /* Responsive Design */
+        @@media (max-width: 1024px) {
+            .tabs-nav {
+                flex-wrap: nowrap;
+            }
+        }
+        @@media (max-width: 768px) {
+            body { padding: 1rem; }
+            .page-header h1 { font-size: 2.5rem; }
+            .summary-grid { grid-template-columns: 1fr; }
+            .table-container { padding: 1rem; }
+            thead th, tbody td { padding: 0.75rem; font-size: 0.85rem; }
+            .card-value { font-size: 2.25rem; }
+        }
+        
+        /* Stats Counter Animation */
+        .counter { display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Toast Alerts -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert-toast alert-toast-success" id="toastAlert">
+                <i class="fas fa-check-circle"></i>
+                <span>@TempData["Success"]</span>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert-toast alert-toast-error" id="toastAlert">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>@TempData["Error"]</span>
+            </div>
+        }
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📊 Admin Dashboard</h1>
+            <p class="subtitle">Mobile Recharge Portal - Management Overview</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="overview"><i class="fas fa-chart-pie"></i> Overview</button>
+            <button class="tab-btn" data-tab="users"><i class="fas fa-users"></i> Users</button>
+            <button class="tab-btn" data-tab="plans"><i class="fas fa-tags"></i> Recharge Plans</button>
+            <button class="tab-btn" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</button>
+            <button class="tab-btn" data-tab="bills"><i class="fas fa-file-invoice-dollar"></i> Postpaid Bills</button>
+            <button class="tab-btn" data-tab="feedbacks"><i class="fas fa-comments"></i> Feedbacks</button>
+            <button class="tab-btn" data-tab="contacts"><i class="fas fa-address-book"></i> Contact Requests</button>
+        </div>
+
+        <!-- TAB CONTENT: OVERVIEW -->
+        <div id="tab-overview" class="tab-content active">
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-label">Total Users</div>
+                    <div class="card-value counter">@Model.TotalUsers</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="card-label">Recharges</div>
+                    <div class="card-value counter">@Model.TotalRecharges</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="card-label">Bills Paid</div>
+                    <div class="card-value counter">@Model.TotalBills</div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="card-icon">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <div class="card-label">Feedbacks</div>
+                    <div class="card-value counter">@Model.TotalFeedbacks</div>
+                </div>
+            </div>
+
+            <!-- Recent Transactions Section -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-clock"></i></div>
+                        <h2>Recent Transactions</h2>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="refreshData()">
+                            <i class="fas fa-sync-alt"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (Model.RecentTransactions != null && Model.RecentTransactions.Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Mobile Number</th>
+                                    <th>Amount</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var t in Model.RecentTransactions)
+                                {
+                                    <tr>
+                                        <td><span class="transaction-id">#@t.TransactionId</span></td>
+                                        <td><span class="mobile-number">@t.MobileNumber</span></td>
+                                        <td><span class="amount">Rs.@t.Amount.ToString("N2")</span></td>
+                                        <td><span class="date">@t.TransactionDate.ToString("MMM dd, yyyy - hh:mm tt")</span></td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No recent transactions available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Recent Contact Requests -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-address-book"></i></div>
+                        <h2>Recent Contact Requests</h2>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (Model.RecentContacts != null && Model.RecentContacts.Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Address</th>
+                                    <th>Phone Number</th>
+                                    <th>Email</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in Model.RecentContacts)
+                                {
+                                    <tr>
+                                        <td><strong>#@c.ContactId</strong></td>
+                                        <td>@c.Address</td>
+                                        <td><span class="mobile-number">@c.PhoneNumber</span></td>
+                                        <td>@c.Email</td>
+                                        <td>@c.Message</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No recent contact requests available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: USERS -->
+        <div id="tab-users" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-users"></i></div>
+                        <h2>All Registered Users</h2>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openModal('addUserModal')">
+                            <i class="fas fa-plus"></i> Add New User
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllUsers != null && ((List<User>)ViewBag.AllUsers).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Mobile Number</th>
+                                    <th>Email</th>
+                                    <th>Caller Tune</th>
+                                    <th>DND</th>
+                                    <th>Created Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var u in (List<User>)ViewBag.AllUsers)
+                                {
+                                    <tr>
+                                        <td><strong>#@u.UserId</strong></td>
+                                        <td>@(string.IsNullOrEmpty(u.FullName) ? "N/A" : u.FullName)</td>
+                                        <td><span class="mobile-number">@u.MobileNumber</span></td>
+                                        <td>@(string.IsNullOrEmpty(u.Email) ? "N/A" : u.Email)</td>
+                                        <td>@(string.IsNullOrEmpty(u.CallerTune) ? "None" : u.CallerTune)</td>
+                                        <td>
+                                            @if (u.DoNotDisturb)
+                                            {
+                                                <span class="badge badge-secondary">Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-primary">Inactive</span>
+                                            }
+                                        </td>
+                                        <td><span class="date">@u.CreatedDate.ToString("yyyy-MM-dd")</span></td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <button class="btn-icon btn-icon-edit" onclick="editUser(this)" 
+                                                        data-id="@u.UserId" 
+                                                        data-mobile="@u.MobileNumber" 
+                                                        data-fullname="@u.FullName" 
+                                                        data-email="@u.Email" 
+                                                        data-dnd="@u.DoNotDisturb.ToString().ToLower()" 
+                                                        data-tune="@u.CallerTune" 
+                                                        data-password="@u.Password"
+                                                        title="Edit User">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form asp-action="AdminDeleteUser" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this user?');">
+                                                    <input type="hidden" name="id" value="@u.UserId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete User">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-users-slash"></i>
+                            <p>No registered users found</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: RECHARGE PLANS -->
+        <div id="tab-plans" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-tags"></i></div>
+                        <h2>All Recharge Plans</h2>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openModal('addPlanModal')">
+                            <i class="fas fa-plus"></i> Add New Plan
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllPlans != null && ((List<RechargePlan>)ViewBag.AllPlans).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Plan Type</th>
+                                    <th>Amount</th>
+                                    <th>Validity</th>
+                                    <th>Description</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var p in (List<RechargePlan>)ViewBag.AllPlans)
+                                {
+                                    <tr>
+                                        <td><strong>#@p.PlanId</strong></td>
+                                        <td><span class="badge badge-primary">@p.PlanType</span></td>
+                                        <td><span class="amount">Rs.@p.Amount.ToString("N2")</span></td>
+                                        <td><strong>@p.Validity</strong></td>
+                                        <td>@p.Description</td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <button class="btn-icon btn-icon-edit" onclick="editPlan(this)" 
+                                                        data-id="@p.PlanId" 
+                                                        data-type="@p.PlanType" 
+                                                        data-amount="@p.Amount" 
+                                                        data-desc="@p.Description" 
+                                                        data-validity="@p.Validity"
+                                                        title="Edit Plan">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form asp-action="AdminDeletePlan" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this plan? This will set all references in transactions using this plan to NULL.');">
+                                                    <input type="hidden" name="id" value="@p.PlanId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete Plan">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-tags"></i>
+                            <p>No recharge plans found. Create one to allow users to recharge.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: TRANSACTIONS -->
+        <div id="tab-transactions" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-exchange-alt"></i></div>
+                        <h2>All Transactions</h2>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openModal('addTransactionModal')">
+                            <i class="fas fa-plus"></i> Record Transaction
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllTransactions != null && ((List<Transaction>)ViewBag.AllTransactions).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mobile Number</th>
+                                    <th>Amount</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                    <th>Ref Number</th>
+                                    <th>Recharge Plan</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var t in (List<Transaction>)ViewBag.AllTransactions)
+                                {
+                                    <tr>
+                                        <td><span class="transaction-id">#@t.TransactionId</span></td>
+                                        <td><span class="mobile-number">@t.MobileNumber</span></td>
+                                        <td><span class="amount">Rs.@t.Amount.ToString("N2")</span></td>
+                                        <td><span class="badge badge-accent">@t.TransactionType</span></td>
+                                        <td>
+                                            @if (t.PaymentStatus?.ToLower() == "success")
+                                            {
+                                                <span class="badge badge-secondary">Success</span>
+                                            }
+                                            else if (t.PaymentStatus?.ToLower() == "failed")
+                                            {
+                                                <span class="badge badge-danger">Failed</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-primary">@t.PaymentStatus</span>
+                                            }
+                                        </td>
+                                        <td><span class="transaction-id">@t.ReferenceNumber</span></td>
+                                        <td>
+                                            @(t.RechargePlan != null ? $"{t.RechargePlan.PlanType} (Rs.{t.RechargePlan.Amount.ToString("N0")})" : "N/A")
+                                        </td>
+                                        <td><span class="date">@t.TransactionDate.ToString("yyyy-MM-dd HH:mm")</span></td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <button class="btn-icon btn-icon-edit" onclick="editTransaction(this)" 
+                                                        data-id="@t.TransactionId" 
+                                                        data-mobile="@t.MobileNumber" 
+                                                        data-amount="@t.Amount" 
+                                                        data-type="@t.TransactionType" 
+                                                        data-date="@t.TransactionDate.ToString("yyyy-MM-ddTHH:mm")" 
+                                                        data-status="@t.PaymentStatus" 
+                                                        data-ref="@t.ReferenceNumber" 
+                                                        data-planid="@t.RechargePlanId"
+                                                        title="Edit Transaction">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form asp-action="AdminDeleteTransaction" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this transaction record?');">
+                                                    <input type="hidden" name="id" value="@t.TransactionId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete Transaction">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-inbox"></i>
+                            <p>No transaction history recorded</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: POSTPAID BILLS -->
+        <div id="tab-bills" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h2>Postpaid Bills</h2>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" onclick="openModal('addBillModal')">
+                            <i class="fas fa-plus"></i> Generate Bill
+                        </button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllBills != null && ((List<PostPaidBill>)ViewBag.AllBills).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mobile Number</th>
+                                    <th>Bill Amount</th>
+                                    <th>Bill Date</th>
+                                    <th>Payment Mode</th>
+                                    <th>Status</th>
+                                    <th>Payment Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var b in (List<PostPaidBill>)ViewBag.AllBills)
+                                {
+                                    <tr>
+                                        <td><strong>#@b.BillId</strong></td>
+                                        <td><span class="mobile-number">@b.MobileNumber</span></td>
+                                        <td><span class="amount">Rs.@b.BillAmount.ToString("N2")</span></td>
+                                        <td><span class="date">@b.BillDate.ToString("yyyy-MM-dd")</span></td>
+                                        <td><span class="badge badge-accent">@b.PaymentMode</span></td>
+                                        <td>
+                                            @if (b.IsPaid)
+                                            {
+                                                <span class="badge badge-secondary">Paid</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge badge-danger">Unpaid</span>
+                                            }
+                                        </td>
+                                        <td><span class="date">@(b.IsPaid ? b.PaymentDate.ToString("yyyy-MM-dd HH:mm") : "N/A")</span></td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <button class="btn-icon btn-icon-edit" onclick="editBill(this)" 
+                                                        data-id="@b.BillId" 
+                                                        data-mobile="@b.MobileNumber" 
+                                                        data-amount="@b.BillAmount" 
+                                                        data-date="@b.BillDate.ToString("yyyy-MM-dd")" 
+                                                        data-mode="@b.PaymentMode" 
+                                                        data-ispaid="@b.IsPaid.ToString().ToLower()" 
+                                                        data-paydate="@b.PaymentDate.ToString("yyyy-MM-ddTHH:mm")"
+                                                        title="Edit Bill">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form asp-action="AdminDeleteBill" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this bill record?');">
+                                                    <input type="hidden" name="id" value="@b.BillId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete Bill">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-file-excel"></i>
+                            <p>No postpaid bills found</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: FEEDBACKS -->
+        <div id="tab-feedbacks" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-comments"></i></div>
+                        <h2>Customer Feedbacks</h2>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllFeedbacks != null && ((List<Feedback>)ViewBag.AllFeedbacks).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Message</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var f in (List<Feedback>)ViewBag.AllFeedbacks)
+                                {
+                                    <tr>
+                                        <td><strong>#@f.FeedbackId</strong></td>
+                                        <td><strong>@f.Name</strong></td>
+                                        <td>@f.Email</td>
+                                        <td>@f.Message</td>
+                                        <td><span class="date">@f.FeedbackDate.ToString("yyyy-MM-dd")</span></td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <form asp-action="AdminDeleteFeedback" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this feedback?');">
+                                                    <input type="hidden" name="id" value="@f.FeedbackId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete Feedback">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-comments"></i>
+                            <p>No feedbacks submitted yet</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB CONTENT: CONTACT REQUESTS -->
+        <div id="tab-contacts" class="tab-content">
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-header-left">
+                        <div class="section-icon"><i class="fas fa-address-book"></i></div>
+                        <h2>Contact Requests</h2>
+                    </div>
+                </div>
+                <div class="table-container">
+                    @if (ViewBag.AllContacts != null && ((List<ContactUs>)ViewBag.AllContacts).Any())
+                    {
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Phone Number</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                    <th>Message</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var c in (List<ContactUs>)ViewBag.AllContacts)
+                                {
+                                    <tr>
+                                        <td><strong>#@c.ContactId</strong></td>
+                                        <td><span class="mobile-number">@c.PhoneNumber</span></td>
+                                        <td>@c.Email</td>
+                                        <td>@c.Address</td>
+                                        <td>@c.Message</td>
+                                        <td>
+                                            <div class="action-cell">
+                                                <form asp-action="AdminDeleteContact" asp-controller="Home" method="post" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this contact request?');">
+                                                    <input type="hidden" name="id" value="@c.ContactId" />
+                                                    <button type="submit" class="btn-icon btn-icon-delete" title="Delete Request">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+                            <i class="fas fa-address-book"></i>
+                            <p>No contact requests available</p>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL DIALOGS ================= -->
+
+    <!-- Modal: Add User -->
+    <div id="addUserModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'addUserModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Add New User</h3>
+                <button class="modal-close" onclick="closeModal('addUserModal')">&times;</button>
+            </div>
+            <form asp-action="AdminAddUser" asp-controller="Home" method="post">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="addUserMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="addUserMobile" name="MobileNumber" required pattern="\d{10}" placeholder="10 Digit Mobile Number" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserPassword">Password <span style="color:red;">*</span></label>
+                        <input type="password" class="form-control" id="addUserPassword" name="Password" required placeholder="User Password" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserFullName">Full Name</label>
+                        <input type="text" class="form-control" id="addUserFullName" name="FullName" placeholder="Optional" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserEmail">Email Address</label>
+                        <input type="email" class="form-control" id="addUserEmail" name="Email" placeholder="Optional" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addUserCallerTune">Caller Tune</label>
+                        <input type="text" class="form-control" id="addUserCallerTune" name="CallerTune" placeholder="Optional" />
+                    </div>
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="addUserDND" name="DoNotDisturb" value="true" />
+                            <label for="addUserDND">Activate Do Not Disturb (DND)</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addUserModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save User</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit User -->
+    <div id="editUserModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'editUserModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-edit"></i> Edit User Info</h3>
+                <button class="modal-close" onclick="closeModal('editUserModal')">&times;</button>
+            </div>
+            <form asp-action="AdminEditUser" asp-controller="Home" method="post">
+                <input type="hidden" id="editUserId" name="UserId" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editUserMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editUserMobile" name="MobileNumber" required pattern="\d{10}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserPassword">Password</label>
+                        <input type="password" class="form-control" id="editUserPassword" name="Password" placeholder="Leave blank to keep unchanged" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserFullName">Full Name</label>
+                        <input type="text" class="form-control" id="editUserFullName" name="FullName" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserEmail">Email Address</label>
+                        <input type="email" class="form-control" id="editUserEmail" name="Email" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editUserCallerTune">Caller Tune</label>
+                        <input type="text" class="form-control" id="editUserCallerTune" name="CallerTune" />
+                    </div>
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="editUserDND" name="DoNotDisturb" value="true" />
+                            <label for="editUserDND">Activate Do Not Disturb (DND)</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editUserModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Plan -->
+    <div id="addPlanModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'addPlanModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-tag"></i> Add Recharge Plan</h3>
+                <button class="modal-close" onclick="closeModal('addPlanModal')">&times;</button>
+            </div>
+            <form asp-action="AdminAddPlan" asp-controller="Home" method="post">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="addPlanType">Plan Type <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="addPlanType" name="PlanType" required placeholder="e.g. Prepaid, Talktime, Data" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addPlanAmount">Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="addPlanAmount" name="Amount" required placeholder="e.g. 199.00" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addPlanValidity">Validity <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="addPlanValidity" name="Validity" required placeholder="e.g. 28 Days, 84 Days, Unlimited" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addPlanDesc">Description</label>
+                        <textarea class="form-control" id="addPlanDesc" name="Description" rows="3" placeholder="Plan benefits details..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addPlanModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Plan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Plan -->
+    <div id="editPlanModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'editPlanModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Recharge Plan</h3>
+                <button class="modal-close" onclick="closeModal('editPlanModal')">&times;</button>
+            </div>
+            <form asp-action="AdminEditPlan" asp-controller="Home" method="post">
+                <input type="hidden" id="editPlanId" name="PlanId" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editPlanType">Plan Type <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editPlanType" name="PlanType" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlanAmount">Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="editPlanAmount" name="Amount" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlanValidity">Validity <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editPlanValidity" name="Validity" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editPlanDesc">Description</label>
+                        <textarea class="form-control" id="editPlanDesc" name="Description" rows="3"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editPlanModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Transaction -->
+    <div id="addTransactionModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'addTransactionModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-plus"></i> Record Transaction</h3>
+                <button class="modal-close" onclick="closeModal('addTransactionModal')">&times;</button>
+            </div>
+            <form asp-action="AdminAddTransaction" asp-controller="Home" method="post">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="addTxnMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="addTxnMobile" name="MobileNumber" required pattern="\d{10}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnAmount">Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="addTxnAmount" name="Amount" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnType">Type <span style="color:red;">*</span></label>
+                        <select class="form-control" id="addTxnType" name="TransactionType">
+                            <option value="Recharge">Recharge</option>
+                            <option value="Bill Payment">Bill Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnStatus">Status <span style="color:red;">*</span></label>
+                        <select class="form-control" id="addTxnStatus" name="PaymentStatus">
+                            <option value="Success">Success</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnPlan">Linked Recharge Plan</label>
+                        <select class="form-control" id="addTxnPlan" name="RechargePlanId">
+                            <option value="0">-- No Recharge Plan --</option>
+                            @if (ViewBag.AllPlans != null)
+                            {
+                                @foreach (var p in (List<RechargePlan>)ViewBag.AllPlans)
+                                {
+                                    <option value="@p.PlanId">@p.PlanType - Rs.@p.Amount.ToString("N0") (@p.Validity)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnRef">Reference Number</label>
+                        <input type="text" class="form-control" id="addTxnRef" name="ReferenceNumber" placeholder="Auto-generated if left blank" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addTxnDate">Transaction Date & Time</label>
+                        <input type="datetime-local" class="form-control" id="addTxnDate" name="TransactionDate" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addTransactionModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Transaction -->
+    <div id="editTransactionModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'editTransactionModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Transaction Record</h3>
+                <button class="modal-close" onclick="closeModal('editTransactionModal')">&times;</button>
+            </div>
+            <form asp-action="AdminEditTransaction" asp-controller="Home" method="post">
+                <input type="hidden" id="editTxnId" name="TransactionId" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editTxnMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editTxnMobile" name="MobileNumber" required pattern="\d{10}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnAmount">Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="editTxnAmount" name="Amount" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnType">Type <span style="color:red;">*</span></label>
+                        <select class="form-control" id="editTxnType" name="TransactionType">
+                            <option value="Recharge">Recharge</option>
+                            <option value="Bill Payment">Bill Payment</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnStatus">Status <span style="color:red;">*</span></label>
+                        <select class="form-control" id="editTxnStatus" name="PaymentStatus">
+                            <option value="Success">Success</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Failed">Failed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnPlan">Linked Recharge Plan</label>
+                        <select class="form-control" id="editTxnPlan" name="RechargePlanId">
+                            <option value="0">-- No Recharge Plan --</option>
+                            @if (ViewBag.AllPlans != null)
+                            {
+                                @foreach (var p in (List<RechargePlan>)ViewBag.AllPlans)
+                                {
+                                    <option value="@p.PlanId">@p.PlanType - Rs.@p.Amount.ToString("N0") (@p.Validity)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnRef">Reference Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editTxnRef" name="ReferenceNumber" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editTxnDate">Transaction Date & Time <span style="color:red;">*</span></label>
+                        <input type="datetime-local" class="form-control" id="editTxnDate" name="TransactionDate" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editTransactionModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Add Bill -->
+    <div id="addBillModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'addBillModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-invoice-dollar"></i> Generate Postpaid Bill</h3>
+                <button class="modal-close" onclick="closeModal('addBillModal')">&times;</button>
+            </div>
+            <form asp-action="AdminAddBill" asp-controller="Home" method="post">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="addBillMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="addBillMobile" name="MobileNumber" required pattern="\d{10}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="addBillAmount">Bill Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="addBillAmount" name="BillAmount" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="addBillDate">Bill Date <span style="color:red;">*</span></label>
+                        <input type="date" class="form-control" id="addBillDate" name="BillDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="addBillMode">Payment Mode <span style="color:red;">*</span></label>
+                        <select class="form-control" id="addBillMode" name="PaymentMode">
+                            <option value="Online">Online</option>
+                            <option value="Card">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="addBillPaid" name="IsPaid" value="true" />
+                            <label for="addBillPaid">Mark as Paid Immediately</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="addBillPayDate">Payment Date & Time</label>
+                        <input type="datetime-local" class="form-control" id="addBillPayDate" name="PaymentDate" />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addBillModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Generate Bill</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Edit Bill -->
+    <div id="editBillModal" class="modal-overlay" onclick="closeModalOnBackdrop(event, 'editBillModal')">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Postpaid Bill</h3>
+                <button class="modal-close" onclick="closeModal('editBillModal')">&times;</button>
+            </div>
+            <form asp-action="AdminEditBill" asp-controller="Home" method="post">
+                <input type="hidden" id="editBillId" name="BillId" />
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="editBillMobile">Mobile Number <span style="color:red;">*</span></label>
+                        <input type="text" class="form-control" id="editBillMobile" name="MobileNumber" required pattern="\d{10}" />
+                    </div>
+                    <div class="form-group">
+                        <label for="editBillAmount">Bill Amount (Rs.) <span style="color:red;">*</span></label>
+                        <input type="number" step="0.01" min="0.01" class="form-control" id="editBillAmount" name="BillAmount" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editBillDate">Bill Date <span style="color:red;">*</span></label>
+                        <input type="date" class="form-control" id="editBillDate" name="BillDate" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="editBillMode">Payment Mode <span style="color:red;">*</span></label>
+                        <select class="form-control" id="editBillMode" name="PaymentMode">
+                            <option value="Online">Online</option>
+                            <option value="Card">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Cash">Cash</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <div class="form-check">
+                            <input type="checkbox" id="editBillPaid" name="IsPaid" value="true" />
+                            <label for="editBillPaid">Mark as Paid</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBillPayDate">Payment Date & Time <span style="color:red;">*</span></label>
+                        <input type="datetime-local" class="form-control" id="editBillPayDate" name="PaymentDate" required />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('editBillModal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Counter Animation for Summary Cards
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent);
+                if (isNaN(target)) return;
+                const duration = 1500;
+                const increment = target / (duration / 16);
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        // Refresh Data Function
+        function refreshData() {
+            location.reload();
+        }
+
+        // Tab Switching Logic
+        function initTabs() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Set active tab based on query param or default
+            const urlParams = new URLSearchParams(window.location.search);
+            let activeTab = urlParams.get('tab') || '@ViewBag.ActiveTab' || 'overview';
+
+            // Clean active tab name
+            activeTab = activeTab.toLowerCase();
+            let tabFound = false;
+            tabButtons.forEach(btn => {
+                if (btn.getAttribute('data-tab') === activeTab) {
+                    tabFound = true;
+                }
+            });
+            if (!tabFound) activeTab = 'overview';
+
+            // Switch to active tab
+            switchTab(activeTab);
+
+            // Add click listeners to buttons
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabName = button.getAttribute('data-tab');
+                    switchTab(tabName);
+                    
+                    // Update URL search query without reloading
+                    const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + '?tab=' + tabName;
+                    window.history.pushState({ path: newUrl }, '', newUrl);
+                });
+            });
+
+            function switchTab(tabName) {
+                tabButtons.forEach(btn => {
+                    if (btn.getAttribute('data-tab') === tabName) {
+                        btn.classList.add('active');
+                    } else {
+                        btn.classList.remove('active');
+                    }
+                });
+
+                tabContents.forEach(content => {
+                    if (content.id === `tab-${tabName}`) {
+                        content.classList.add('active');
+                    } else {
+                        content.classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Modal triggers
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+        }
+
+        // Prepopulate current dates for new additions
+        document.addEventListener('DOMContentLoaded', function() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            
+            const localDateTime = `${year}-${month}-${day}T${hours}:${minutes}`;
+            const localDate = `${year}-${month}-${day}`;
+            
+            if (document.getElementById('addTxnDate')) {
+                document.getElementById('addTxnDate').value = localDateTime;
+            }
+            if (document.getElementById('addBillDate')) {
+                document.getElementById('addBillDate').value = localDate;
+            }
+            if (document.getElementById('addBillPayDate')) {
+                document.getElementById('addBillPayDate').value = localDateTime;
+            }
+        });
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function closeModalOnBackdrop(e, id) {
+            if (e.target.id === id) {
+                closeModal(id);
+            }
+        }
+
+        // Populating Edit Modals
+        function editUser(btn) {
+            document.getElementById('editUserId').value = btn.getAttribute('data-id');
+            document.getElementById('editUserMobile').value = btn.getAttribute('data-mobile');
+            document.getElementById('editUserFullName').value = btn.getAttribute('data-fullname') || '';
+            document.getElementById('editUserEmail').value = btn.getAttribute('data-email') || '';
+            document.getElementById('editUserCallerTune').value = btn.getAttribute('data-tune') || '';
+            
+            const isDND = btn.getAttribute('data-dnd') === 'true';
+            document.getElementById('editUserDND').checked = isDND;
+            document.getElementById('editUserPassword').value = ''; // Leave password blank initially
+            
+            openModal('editUserModal');
+        }
+
+        function editPlan(btn) {
+            document.getElementById('editPlanId').value = btn.getAttribute('data-id');
+            document.getElementById('editPlanType').value = btn.getAttribute('data-type');
+            document.getElementById('editPlanAmount').value = btn.getAttribute('data-amount');
+            document.getElementById('editPlanValidity').value = btn.getAttribute('data-validity');
+            document.getElementById('editPlanDesc').value = btn.getAttribute('data-desc') || '';
+            
+            openModal('editPlanModal');
+        }
+
+        function editTransaction(btn) {
+            document.getElementById('editTxnId').value = btn.getAttribute('data-id');
+            document.getElementById('editTxnMobile').value = btn.getAttribute('data-mobile');
+            document.getElementById('editTxnAmount').value = btn.getAttribute('data-amount');
+            document.getElementById('editTxnType').value = btn.getAttribute('data-type');
+            document.getElementById('editTxnStatus').value = btn.getAttribute('data-status');
+            document.getElementById('editTxnRef').value = btn.getAttribute('data-ref') || '';
+            
+            // Format transaction date to match datetime-local input
+            const rawDate = btn.getAttribute('data-date'); // expected format: yyyy-MM-ddTHH:mm
+            if (rawDate) {
+                document.getElementById('editTxnDate').value = rawDate;
+            }
+
+            const planId = btn.getAttribute('data-planid') || '0';
+            document.getElementById('editTxnPlan').value = planId;
+
+            openModal('editTransactionModal');
+        }
+
+        function editBill(btn) {
+            document.getElementById('editBillId').value = btn.getAttribute('data-id');
+            document.getElementById('editBillMobile').value = btn.getAttribute('data-mobile');
+            document.getElementById('editBillAmount').value = btn.getAttribute('data-amount');
+            
+            // Format date to yyyy-MM-dd
+            const rawDate = btn.getAttribute('data-date');
+            if (rawDate) {
+                const parts = rawDate.split(' ');
+                document.getElementById('editBillDate').value = parts[0];
+            }
+            
+            document.getElementById('editBillMode').value = btn.getAttribute('data-mode') || 'Online';
+            
+            const isPaid = btn.getAttribute('data-ispaid') === 'true';
+            document.getElementById('editBillPaid').checked = isPaid;
+            
+            const rawPayDate = btn.getAttribute('data-paydate');
+            if (rawPayDate) {
+                document.getElementById('editBillPayDate').value = rawPayDate;
+            }
+
+            openModal('editBillModal');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            animateCounters();
+            initTabs();
+
+            // Auto-hide alert toasts after 5 seconds
+            const toast = document.getElementById('toastAlert');
+            if (toast) {
+                setTimeout(() => {
+                    toast.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    toast.style.opacity = '0';
+                    toast.style.transform = 'translateX(120%) scale(0.9)';
+                    setTimeout(() => {
+                        toast.remove();
+                    }, 500);
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

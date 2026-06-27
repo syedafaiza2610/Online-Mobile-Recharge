@@ -1,0 +1,1310 @@
+﻿@model IEnumerable<RechargePlan>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Recharge</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+        }
+
+        /*Online Recharge*/
+
+        .recharge-wrapper {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background: linear-gradient(135deg, #f5f7f9 0%, #e8f4f5 50%, #f5f7f9 100%);
+            min-height: calc(100vh - 80px);
+            padding: 30px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .recharge-wrapper::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -10%;
+                width: 500px;
+                height: 500px;
+                background: radial-gradient(circle, rgba(96, 179, 131, 0.08) 0%, transparent 70%);
+                border-radius: 50%;
+                animation: float 20s ease-in-out infinite;
+            }
+
+            .recharge-wrapper::after {
+                content: '';
+                position: absolute;
+                bottom: -30%;
+                left: -5%;
+                width: 400px;
+                height: 400px;
+                background: radial-gradient(circle, rgba(6, 116, 124, 0.06) 0%, transparent 70%);
+                border-radius: 50%;
+                animation: float 15s ease-in-out infinite reverse;
+            }
+
+        keyframes float {
+            0%, 100%
+
+        {
+            transform: translate(0, 0) rotate(0deg);
+        }
+
+        33% {
+            transform: translate(30px, -30px) rotate(120deg);
+        }
+
+        66% {
+            transform: translate(-20px, 20px) rotate(240deg);
+        }
+
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Left Section - Form */
+        .form-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(6, 116, 124, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        keyframes slideInLeft {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .page-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #06747C;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInDown 0.8s ease-out;
+            letter-spacing: -1px;
+        }
+
+        keyframes fadeInDown {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .page-subtitle {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+            position: relative;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            right: 40px;
+            height: 3px;
+            background: linear-gradient(to right, #ABDCD2 0%, #ABDCD2 100%);
+            z-index: 0;
+            border-radius: 2px;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            flex: 1;
+            animation: stepAppear 0.5s ease-out backwards;
+        }
+
+            .step:nth-child(1) {
+                animation-delay: 0.2s;
+            }
+
+            .step:nth-child(2) {
+                animation-delay: 0.4s;
+            }
+
+            .step:nth-child(3) {
+                animation-delay: 0.6s;
+            }
+
+        keyframes stepAppear {
+            from
+
+        {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        }
+
+        .step-number {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #ECF2F1;
+            color: #999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            margin-bottom: 10px;
+            border: 3px solid #ECF2F1;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .step-number::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(135deg, #60B383 0%, #06747C 100%);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+            .step-number::after {
+                content: attr(data-step);
+                position: relative;
+                z-index: 1;
+            }
+
+        .step.active .step-number {
+            background: linear-gradient(135deg, #60B383 0%, #06747C 100%);
+            color: white;
+            border-color: #60B383;
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(96, 179, 131, 0.4);
+        }
+
+            .step.active .step-number::before {
+                opacity: 1;
+            }
+
+        .step-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 13px;
+            color: #999;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .step.active .step-label {
+            color: #06747C;
+            font-weight: 700;
+            transform: translateY(-2px);
+        }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        keyframes fadeInUp {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            display: block;
+            color: #06747C;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+            label .required {
+                color: #e74c3c;
+                margin-left: 2px;
+                animation: pulse 2s ease-in-out infinite;
+            }
+
+        keyframes pulse {
+            0%, 100%
+
+        {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
+
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        input[type="text"] {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 2px solid #ABDCD2;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            outline: none;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+            position: relative;
+        }
+
+            input[type="text"]:hover {
+                border-color: #98B6CF;
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(6, 116, 124, 0.08);
+            }
+
+            input[type="text"]:focus {
+                border-color: #60B383;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(96, 179, 131, 0.15), 0 8px 20px rgba(6, 116, 124, 0.12);
+                transform: translateY(-2px);
+            }
+
+        .input-wrapper:has(input:focus) .input-icon {
+            transform: translateY(-50%) scale(1.1);
+            filter: brightness(1.2);
+        }
+
+        .input-helper {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+            padding-left: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .input-helper::before {
+                content: 'ℹ️';
+                font-size: 14px;
+            }
+
+        /* Operator Selection */
+        .operator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .operator-card {
+            position: relative;
+            cursor: pointer;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+            .operator-card:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .operator-card:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .operator-card:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .operator-card:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .operator-card input[type="radio"] {
+                display: none;
+            }
+
+        .operator-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            padding: 20px;
+            border: 3px solid #ABDCD2;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            height: 85px;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .operator-label::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+                opacity: 0;
+                transition: opacity 0.4s ease;
+            }
+
+        .operator-logo {
+            font-size: 28px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            z-index: 1;
+        }
+
+        .operator-card:hover .operator-label {
+            border-color: #60B383;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(6, 116, 124, 0.2);
+        }
+
+        .operator-card:hover .operator-logo {
+            transform: scale(1.15) rotate(5deg);
+        }
+
+        .operator-card input[type="radio"]:checked + .operator-label {
+            border-color: #06747C;
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 32px rgba(6, 116, 124, 0.3);
+        }
+
+            .operator-card input[type="radio"]:checked + .operator-label::before {
+                opacity: 1;
+            }
+
+            .operator-card input[type="radio"]:checked + .operator-label .operator-logo {
+                filter: brightness(0) invert(1);
+                transform: scale(1.2);
+            }
+
+        /* Plan Cards */
+        .plans-grid {
+            display: grid;
+            gap: 18px;
+            margin-top: 15px;
+        }
+
+        .plan-card {
+            border: 3px solid #ABDCD2;
+            padding: 22px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+            overflow: hidden;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+            .plan-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 4px;
+                background: linear-gradient(90deg, #06747C 0%, #60B383 50%, #98B6CF 100%);
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.5s ease;
+            }
+
+            .plan-card:hover {
+                border-color: #60B383;
+                transform: translateX(8px) scale(1.02);
+                box-shadow: 0 8px 30px rgba(6, 116, 124, 0.15);
+            }
+
+                .plan-card:hover::before {
+                    transform: scaleX(1);
+                }
+
+            .plan-card input[type="radio"] {
+                position: absolute;
+                opacity: 0;
+            }
+
+                .plan-card input[type="radio"]:checked + .plan-content {
+                    background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+                    color: white;
+                    border-radius: 12px;
+                    padding: 22px;
+                    margin: -22px;
+                    box-shadow: inset 0 2px 20px rgba(0, 0, 0, 0.15);
+                    animation: planSelect 0.5s ease;
+                }
+
+        keyframes planSelect {
+            0%
+
+        {
+            transform: scale(0.95);
+            opacity: 0.8;
+        }
+
+        50% {
+            transform: scale(1.02);
+        }
+
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        }
+
+        .plan-content {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .plan-amount {
+            font-family: 'DM Mono', monospace;
+            font-size: 26px;
+            font-weight: 700;
+            color: #06747C;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .plan-badge {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            background: linear-gradient(135deg, #60B383 0%, #06747C 100%);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 8px rgba(96, 179, 131, 0.3);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        keyframes bounce {
+            0%, 100%
+
+        {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-3px);
+        }
+
+        }
+
+        .plan-card input[type="radio"]:checked + .plan-content .plan-amount,
+        .plan-card input[type="radio"]:checked + .plan-content .plan-description,
+        .plan-card input[type="radio"]:checked + .plan-content .plan-validity {
+            color: white;
+        }
+
+        .plan-card input[type="radio"]:checked + .plan-content .plan-badge {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .plan-description {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .plan-validity {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #666;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Payment Methods */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .payment-option {
+            position: relative;
+            animation: fadeInUp 0.5s ease-out backwards;
+        }
+
+            .payment-option:nth-child(1) {
+                animation-delay: 0.1s;
+            }
+
+            .payment-option:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .payment-option:nth-child(3) {
+                animation-delay: 0.3s;
+            }
+
+            .payment-option:nth-child(4) {
+                animation-delay: 0.4s;
+            }
+
+            .payment-option input[type="radio"] {
+                display: none;
+            }
+
+        .payment-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 22px;
+            border: 3px solid #ABDCD2;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            font-weight: 700;
+            color: #06747C;
+            background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .payment-label::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .payment-label:hover::before {
+                left: 100%;
+            }
+
+        .payment-option input[type="radio"]:checked + .payment-label {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            color: white;
+            border-color: #06747C;
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(6, 116, 124, 0.35);
+        }
+
+        .payment-label:hover {
+            border-color: #60B383;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(6, 116, 124, 0.15);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            flex: 1;
+            padding: 18px 32px;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+
+            .btn::before {
+                content: '';
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 0;
+                height: 0;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.3);
+                transform: translate(-50%, -50%);
+                transition: width 0.6s ease, height 0.6s ease;
+            }
+
+            .btn:active::before {
+                width: 300px;
+                height: 300px;
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(6, 116, 124, 0.2);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 12px 30px rgba(6, 116, 124, 0.4);
+                background: linear-gradient(135deg, #05666F 0%, #52A474 100%);
+            }
+
+            .btn-primary:active {
+                transform: translateY(-2px) scale(0.98);
+            }
+
+        .btn-secondary {
+            background: white;
+            color: #06747C;
+            border: 3px solid #ABDCD2;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+            .btn-secondary:hover {
+                border-color: #60B383;
+                background: linear-gradient(135deg, #f8fafb 0%, #ffffff 100%);
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 8px 20px rgba(6, 116, 124, 0.15);
+            }
+
+            .btn-secondary:active {
+                transform: translateY(-2px) scale(0.98);
+            }
+
+        /* Right Section - Summary */
+        .summary-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 8px 32px rgba(6, 116, 124, 0.12), 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: sticky;
+            top: 20px;
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        keyframes slideInRight {
+            from
+
+        {
+            opacity: 0;
+            transform: translateX(30px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        }
+
+        .summary-title {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #06747C;
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(to right, #60B383, #ABDCD2) 1;
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            letter-spacing: -0.5px;
+        }
+
+            .summary-title::before {
+                content: '📊';
+                position: absolute;
+                left: -35px;
+                top: -2px;
+                font-size: 24px;
+            }
+
+        .summary-row {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(171, 220, 210, 0.3);
+            transition: all 0.3s ease;
+        }
+
+            .summary-row:hover {
+                padding-left: 8px;
+                background: linear-gradient(90deg, rgba(96, 179, 131, 0.05) 0%, transparent 100%);
+                border-radius: 8px;
+            }
+
+        .summary-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .summary-value {
+            font-family: 'DM Mono', monospace;
+            color: #06747C;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+            .summary-value.empty {
+                color: #ccc;
+                font-style: italic;
+                font-weight: 500;
+            }
+
+            .summary-value:not(.empty) {
+                animation: valueUpdate 0.5s ease;
+            }
+
+        keyframes valueUpdate {
+            0%
+
+        {
+            transform: scale(1.2);
+            color: #60B383;
+        }
+
+        100% {
+            transform: scale(1);
+            color: #06747C;
+        }
+
+        }
+
+        .summary-total {
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 3px solid transparent;
+            border-image: linear-gradient(to right, #60B383, #06747C) 1;
+            background: linear-gradient(135deg, rgba(6, 116, 124, 0.05) 0%, rgba(96, 179, 131, 0.05) 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px -8px 0;
+        }
+
+        .total-label {
+            font-family: 'Bricolage Grotesque', sans-serif;
+            color: #06747C;
+            font-size: 18px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .total-amount {
+            font-family: 'DM Mono', monospace;
+            background: linear-gradient(135deg, #06747C 0%, #60B383 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .discount-value {
+            font-family: 'DM Mono', monospace;
+            color: #60B383;
+            font-weight: 500;
+        }
+
+        /* Form Steps Display Control */
+        .step-content {
+            display: none;
+        }
+
+            .step-content.active {
+                display: block;
+            }
+
+        /* Responsive Design */
+        media (max-width: 1024px) {
+            .main-container
+
+        {
+            grid-template-columns: 1fr;
+        }
+
+        .summary-section {
+            position: static;
+        }
+
+        }
+
+        media (max-width: 768px) {
+            .recharge-wrapper
+
+        {
+            padding: 20px 15px;
+        }
+
+        .form-section {
+            padding: 25px;
+        }
+
+        .operator-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .payment-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .progress-steps {
+            margin-bottom: 30px;
+        }
+
+        .step-label {
+            font-size: 11px;
+        }
+
+        .page-title {
+            font-size: 24px;
+        }
+
+        .button-group {
+            flex-direction: column;
+        }
+
+        }
+
+        media (max-width: 480px) {
+            .recharge-wrapper
+
+        {
+            padding: 15px 10px;
+        }
+
+        .form-section,
+        .summary-section {
+            padding: 20px;
+        }
+
+        .operator-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .operator-label {
+            padding: 15px;
+            height: 70px;
+        }
+
+        .step-number {
+            width: 35px;
+            height: 35px;
+            font-size: 14px;
+        }
+
+        .progress-steps::before {
+            left: 30px;
+            right: 30px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="recharge-wrapper">
+        <div class="main-container">
+            <!-- Left Section - Form -->
+            <div class="form-section">
+                <h1 class="page-title">Complete Your Recharge</h1>
+                <p class="page-subtitle">Fill in the details below to proceed with your mobile recharge</p>
+
+                <!-- Progress Steps -->
+                <div class="progress-steps">
+                    <div class="step active" id="step-1-indicator">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Mobile Details</div>
+                    </div>
+                    <div class="step" id="step-2-indicator">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Select Plan</div>
+                    </div>
+                    <div class="step" id="step-3-indicator">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Payment</div>
+                    </div>
+                </div>
+
+                <form method="post" action="/Home/Recharge" id="rechargeForm">
+                    <!-- Step 1: Mobile Details -->
+                    <div class="step-content active" id="step-1">
+                        <div class="form-group">
+                            <label for="mobileNumber">
+                                Mobile Number <span class="required">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">📱</span>
+                                <input type="text"
+                                       id="mobileNumber"
+                                       name="MobileNumber"
+                                       maxlength="10"
+                                       placeholder="Enter 10-digit mobile number"
+                                       pattern="[0-9]{10}"
+                                       required />
+                            </div>
+                            <div class="input-helper">Enter the mobile number you want to recharge</div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                Select Operator <span class="required">*</span>
+                            </label>
+                            <div class="operator-grid">
+                                <div class="operator-card">
+                                    <input type="radio" id="op1" name="Operator" value="Jazz" required />
+                                    <label for="op1" class="operator-label">
+                                        <span class="operator-logo">📶</span>
+                                    </label>
+                                </div>
+                                <div class="operator-card">
+                                    <input type="radio" id="op2" name="Operator" value="Zong" />
+                                    <label for="op2" class="operator-label">
+                                        <span class="operator-logo">📡</span>
+                                    </label>
+                                </div>
+                                <div class="operator-card">
+                                    <input type="radio" id="op3" name="Operator" value="Telenor" />
+                                    <label for="op3" class="operator-label">
+                                        <span class="operator-logo">📞</span>
+                                    </label>
+                                </div>
+                                <div class="operator-card">
+                                    <input type="radio" id="op4" name="Operator" value="Ufone" />
+                                    <label for="op4" class="operator-label">
+                                        <span class="operator-logo">📲</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-primary" onclick="nextStep(2)">Continue →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Plan -->
+                    <div class="step-content" id="step-2">
+                        <div class="form-group">
+                            <label>Choose Your Plan <span class="required">*</span></label>
+                            <div class="plans-grid">
+                                @foreach (var plan in Model)
+                                {
+                                    <label class="plan-card">
+                                        <input type="radio" name="RechargePlanId" value="@plan.PlanId"
+                                               data-amount="@plan.Amount"
+                                               data-description="@plan.Description"
+                                               data-validity="@plan.Validity" required />
+                                        <div class="plan-content">
+                                            <div class="plan-header">
+                                                <div class="plan-amount">Rs. @plan.Amount</div>
+                                                @if (plan.Amount >= 500)
+                                                {
+                                                    <span class="plan-badge">POPULAR</span>
+                                                }
+                                            </div>
+                                            <div class="plan-description">@plan.Description</div>
+                                            <div class="plan-validity">⏱️ Validity: @plan.Validity</div>
+                                        </div>
+                                    </label>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep(3)">Continue →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment -->
+                    <div class="step-content" id="step-3">
+                        <div class="form-group">
+                            <label>Payment Method <span class="required">*</span></label>
+                            <div class="payment-grid">
+                                <div class="payment-option">
+                                    <input type="radio" id="ibft" name="PaymentMethod" value="IBFT" required />
+                                    <label for="ibft" class="payment-label">
+                                        💳 IBFT
+                                    </label>
+                                </div>
+                                <div class="payment-option">
+                                    <input type="radio" id="card" name="PaymentMethod" value="Card" />
+                                    <label for="card" class="payment-label">
+                                        💎 Card
+                                    </label>
+                                </div>
+                                <div class="payment-option">
+                                    <input type="radio" id="wallet" name="PaymentMethod" value="Wallet" />
+                                    <label for="wallet" class="payment-label">
+                                        👛 E-Wallet
+                                    </label>
+                                </div>
+                                <div class="payment-option">
+                                    <input type="radio" id="bank" name="PaymentMethod" value="Bank" />
+                                    <label for="bank" class="payment-label">
+                                        🏦 Bank Transfer
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="button" class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                            <button type="submit" class="btn btn-primary">Pay Now 🚀</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Section - Summary -->
+            <div class="summary-section">
+                <h2 class="summary-title">Recharge Summary</h2>
+
+                <div class="summary-row">
+                    <span class="summary-label">Mobile Number</span>
+                    <span class="summary-value empty" id="summary-mobile">-</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Operator</span>
+                    <span class="summary-value empty" id="summary-operator">-</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Plan Selected</span>
+                    <span class="summary-value empty" id="summary-plan">-</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Recharge Amount</span>
+                    <span class="summary-value empty" id="summary-amount">Rs.0</span>
+                </div>
+
+                <div class="summary-row">
+                    <span class="summary-label">Discount</span>
+                    <span class="summary-value discount-value" id="summary-discount">-RS.0</span>
+                </div>
+
+                <div class="summary-total summary-row">
+                    <span class="total-label">Total Payable</span>
+                    <span class="total-amount" id="summary-total">Rs.0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Step Navigation
+        function nextStep(stepNumber) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(step => {
+                step.classList.remove('active');
+            });
+            document.querySelectorAll('.step').forEach(step => {
+                step.classList.remove('active');
+            });
+
+            // Show current step
+            document.getElementById('step-' + stepNumber).classList.add('active');
+            document.getElementById('step-' + stepNumber + '-indicator').classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function prevStep(stepNumber) {
+            nextStep(stepNumber);
+        }
+
+        // Update Summary - Mobile Number
+        document.getElementById('mobileNumber').addEventListener('input', function() {
+            const value = this.value;
+            const summaryElement = document.getElementById('summary-mobile');
+            if (value) {
+                summaryElement.textContent = value;
+                summaryElement.classList.remove('empty');
+            } else {
+                summaryElement.textContent = '-';
+                summaryElement.classList.add('empty');
+            }
+        });
+
+        // Update Summary - Operator
+        document.querySelectorAll('input[name="Operator"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const summaryElement = document.getElementById('summary-operator');
+                summaryElement.textContent = this.value;
+                summaryElement.classList.remove('empty');
+            });
+        });
+
+        // Update Summary - Plan
+        document.querySelectorAll('input[name="RechargePlanId"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const amount = this.getAttribute('data-amount');
+                const description = this.getAttribute('data-description');
+
+                document.getElementById('summary-plan').textContent = description;
+                document.getElementById('summary-plan').classList.remove('empty');
+
+                document.getElementById('summary-amount').textContent = 'Rs.' + amount;
+                document.getElementById('summary-amount').classList.remove('empty');
+
+                document.getElementById('summary-total').textContent = 'Rs.' + amount;
+            });
+        });
+    </script>
+</body>
+</html>

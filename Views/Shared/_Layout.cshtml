@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<head>
+
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>@ViewData["Title"] - Recharge Hub</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+
+        :root {
+            --primary: #06747C;
+            --secondary: #60B383;
+            --accent: #98B6CF;
+            --light-accent: #ABDCD2;
+            --bg: #ECF2F1;
+            --text-dark: #1a1a1a;
+            --text-light: #6b7280;
+            --white: #ffffff;
+            --shadow: rgba(6, 116, 124, 0.08);
+            --shadow-lg: rgba(6, 116, 124, 0.12);
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, #055a61 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #4a9c6d 100%);
+        }
+
+
+
+        body {
+            font-family: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #e8f5f5 0%, #f0f8f7 50%, #e8f5f5 100%);
+            min-height: 100vh;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="main-navbar">
+
+        <div class="nav-container">
+
+            <!-- LOGO -->
+            <a href="@Url.Action("Index", "Home")" class="logo">
+
+                <span class="logo-icon">⚡</span>
+
+                <div>
+                    <div class="logo-title">Recharge Hub</div>
+                    <div class="logo-tagline">SECURE PAYMENT, SEAMLESS RECHARGE</div>
+                </div>
+
+            </a>
+
+
+            <!-- MENU -->
+            <ul class="nav-links" id="navLinks">
+
+                <li>
+                    <a href="@Url.Action("Index", "Home")">
+                        Home
+                    </a>
+                </li>
+
+
+                <li class="has-dropdown">
+
+                    <a href="#">
+                        Services ▾
+                    </a>
+
+                    <ul class="dropdown-menu">
+
+                        <li>
+                            <a href="@Url.Action("OnlineRecharge", "Home")">
+                                Online Recharge
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="@Url.Action("PostBillPayment", "Home")">
+                                Post Bill Payment
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </li>
+
+
+                <li>
+                    <a href="@Url.Action("AboutUs", "Home")">
+                        About Us
+                    </a>
+                </li>
+
+
+
+                <li>
+                    <a href="@Url.Action("Create", "Home")">
+                        Feedback
+                    </a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("CustomerCare", "Home")">
+                        Customer Care
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="@Url.Action("SiteMap", "Home")">
+                        Site Map
+                    </a>
+                </li>
+
+                <li>
+                    <a href="@Url.Action("ContactUs", "Home")">
+                        Contact Us
+                    </a>
+                </li>
+                <li>
+                    <a href="@Url.Action("MyAccount", "Home")">
+                        MyAccount
+                    </a>
+                </li>
+                <li>
+                    <a href=" @Url.Action("Signup")">
+                        Login
+                    </a>
+                </li>
+
+
+            </ul>
+
+
+            <!-- MOBILE BUTTON -->
+            <div class="mobile-menu-btn"
+                 id="menuBtn"
+                 onclick="toggleMenu()">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- BODY -->
+    <div class="container">
+
+        @RenderBody()
+
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MobileQuick</h3>
+                <p>Your trusted partner for mobile recharge and services. Fast, secure, and reliable since 2020.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">📘</a>
+                    <a href="#" class="social-link">🐦</a>
+                    <a href="#" class="social-link">📸</a>
+                    <a href="#" class="social-link">💼</a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="@Url.Action("Index", "Home")#services">Our Services</a></li>
+                    <li><a href="#">Pricing Plans</a></li>
+                    <li><a href="#">Site Map</a></li>
+                    <li><a href="@Url.Action("Create", "Feedback")">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Customer Care</a></li>
+                    <li><a href="#">Track Order</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:support@rechargehub.com">support@mobilequick.com</a></li>
+                    <li><a href="tel:1800-XXX-XXXX">1800-XXX-XXXX</a></li>
+                    <li>24/7 Customer Support</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 MobileQuick. All rights reserved. | <a href="@Url.Action("Privacy", "Home")">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+ 
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
